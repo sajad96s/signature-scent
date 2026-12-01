@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>My Signature Scent</title>
+<meta name="description" content="Find the perfect fragrance for your moment.">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Signature">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --bg2:#0a0907; --card:#100e0b; --card2:#16130e;
+  --line:rgba(214,178,98,.26); --line2:rgba(214,178,98,.5);
+  --gold:#d6b262; --gold-hi:#f4dc98; --gold-lo:#a47c36;
+  --text:#f4eee2; --muted:#a59c8a; --dim:#6f685c; --warn:#e8916b;
+  --grad:linear-gradient(180deg,#f7df9c 0%,#dcb466 48%,#b48536 100%);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  --r:18px; --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+body{min-height:100vh;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+img{display:block}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{max-width:520px;margin:0 auto;padding:calc(var(--safe-t) + 8px) 16px calc(96px + var(--safe-b));min-height:100vh}
+.serif{font-family:var(--serif)}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:11.5px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.center{text-align:center}
+.hidden{display:none!important}
+.mt{margin-top:14px}.mt2{margin-top:24px}.mb{margin-bottom:12px}
+
+/* header */
+.hero{position:relative;text-align:center;padding:18px 0 8px;margin:0 -16px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% -20% 0;background:radial-gradient(60% 50% at 30% 40%,rgba(214,178,98,.16),transparent 70%),radial-gradient(50% 40% at 80% 20%,rgba(214,178,98,.08),transparent 70%);pointer-events:none}
+.hero svg{width:64px;height:64px;position:relative}
+.title{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.05;margin:4px 0 4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.subtitle{color:#e9e1d1;font-size:15.5px;position:relative;margin:0}
+.topbar{display:flex;align-items:center;gap:8px;min-height:48px;margin:0 -6px 6px}
+.topbar h1{flex:1;text-align:center;font-family:var(--serif);font-weight:600;font-size:24px;color:var(--gold);margin:0}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+.iconbtn:active{background:rgba(214,178,98,.12)}
+h2.sec{font-family:var(--serif);font-weight:600;color:var(--gold);font-size:28px;text-align:center;margin:10px 0 4px}
+h3{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--gold);margin:22px 0 10px}
+.lead{text-align:center;color:#e9e1d1;font-style:italic;font-family:var(--serif);font-size:18px;margin:0 0 14px}
+
+/* cards */
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card+.card{margin-top:12px}
+.label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;margin:18px 0 10px}
+.label svg{color:var(--gold)}
+.label:first-child{margin-top:4px}
+.label .muted{font-weight:400}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{min-height:44px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:#e7dfcf;font-size:14.5px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s}
+.chip.on{background:linear-gradient(180deg,rgba(214,178,98,.38),rgba(164,124,54,.28));border-color:var(--gold);color:#fff3d4;box-shadow:inset 0 1px 0 rgba(255,240,200,.25)}
+.chip:active{transform:scale(.97)}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;border:1px solid var(--line2);font-size:12.5px;color:#e9dcc0;background:rgba(214,178,98,.06);white-space:nowrap}
+.tag.btn{min-height:36px;padding:6px 13px;font-size:13.5px}
+.tag.on{background:linear-gradient(180deg,rgba(214,178,98,.4),rgba(164,124,54,.3));border-color:var(--gold);color:#fff5da}
+.tag.off{opacity:.45;border-style:dashed}
+.tag .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-hi)}
+.seg{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02)}
+.seg button{flex:1;min-height:46px;padding:6px 4px;font-size:14.5px;color:#d9d0bf;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button.on{background:linear-gradient(180deg,rgba(214,178,98,.42),rgba(164,124,54,.3));color:#fff5da}
+.hscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll .chip{flex:none;min-height:40px;padding:6px 14px}
+
+/* buttons */
+.btn-gold{width:100%;min-height:58px;border-radius:99px;background:var(--grad);color:#1d1406;font-weight:600;font-size:19px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 30px rgba(214,178,98,.22),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-gold:active{filter:brightness(.92);transform:scale(.99)}
+.btn-gold:disabled{opacity:.5}
+.btn-line{min-height:48px;border-radius:99px;border:1px solid var(--line2);color:#f1e6cc;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15.5px;background:rgba(214,178,98,.04)}
+.btn-line:active{background:rgba(214,178,98,.14)}
+.btn-line.full{width:100%}
+.btn-line.sm{min-height:40px;font-size:14px;padding:0 14px}
+.btn-danger{color:var(--warn);border-color:rgba(232,145,107,.45)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.quick button{min-height:76px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500;color:#eee4cf;padding:8px 4px;line-height:1.2}
+.quick button svg{color:var(--gold)}
+.quick button:active{border-color:var(--gold)}
+
+/* weather */
+.wx{display:flex;align-items:center;gap:12px;min-height:58px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:rgba(255,255,255,.02);width:100%;text-align:left}
+.wx .t{font-size:22px;font-weight:600;color:var(--gold-hi)}
+.wx .d{font-size:13px;color:var(--muted);line-height:1.3}
+.wx .chev{margin-left:auto;color:var(--gold)}
+
+/* slider */
+.slider{padding:6px 2px 0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--gold-lo),var(--gold-hi) var(--p,50%),rgba(214,178,98,.18) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;margin-top:-12px;background:var(--grad);border:2px solid #2a1f0c;box-shadow:0 2px 10px rgba(0,0,0,.6),0 0 0 4px rgba(214,178,98,.18)}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:rgba(214,178,98,.25)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--gold);border:2px solid #2a1f0c}
+.ticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:-2px}
+.ticks span{width:33%;}
+.ticks span:nth-child(2){text-align:center}.ticks span:last-child{text-align:right}
+.ticks span.on{color:var(--gold-hi);font-weight:600}
+
+/* pick cards */
+.pick{position:relative;display:flex;gap:14px;padding:16px 14px 14px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card))}
+.pick.first{border-color:var(--gold);box-shadow:0 0 0 1px rgba(214,178,98,.35),0 10px 40px rgba(214,178,98,.12)}
+.pick+.pick{margin-top:12px}
+.rib{position:absolute;left:12px;top:-1px;background:var(--grad);color:#1d1406;font-weight:700;font-size:15px;padding:6px 7px 9px;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);z-index:2}
+.pick:not(.first) .rib{background:linear-gradient(180deg,#d9d4ca,#9c968a)}
+.thumb{width:104px;flex:none}
+.thumb .ph{width:104px;height:132px;border-radius:12px;overflow:hidden;background:radial-gradient(70% 60% at 50% 60%,rgba(214,178,98,.18),#0b0a08);display:grid;place-items:center}
+.thumb .ph img{width:100%;height:100%;object-fit:cover}
+.match{margin-top:8px;text-align:center;font-size:12px;color:var(--muted)}
+.match b{color:var(--gold-hi);font-size:15px}
+.pname{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.08;margin:0}
+.pbrand{color:#d7cebd;font-size:14px;margin:2px 0 8px}
+.why{font-size:13.5px;color:#e4dccb;margin:8px 0 0}
+.spray{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.spray .h{display:flex;align-items:center;gap:6px;color:var(--gold);font-weight:600;font-size:15px}
+.spray p{margin:3px 0 0;font-size:13.5px;color:#e4dccb}
+.spray .tip{color:var(--muted);font-size:12.5px;margin-top:3px}
+.flag{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;color:#f1c27d;background:rgba(241,194,125,.08);border:1px solid rgba(241,194,125,.3);padding:4px 10px;border-radius:99px}
+.wore{margin-top:10px}
+.layer{border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));padding:14px}
+.layer+.layer{margin-top:12px}
+.layer .bottles{display:flex;gap:6px;margin-bottom:10px}
+.layer .bottles .ph{width:54px;height:66px;border-radius:9px;overflow:hidden;background:#0b0a08;display:grid;place-items:center}
+.layer .bottles .ph img{width:100%;height:100%;object-fit:cover}
+.layer .plus{align-self:center;color:var(--gold);font-size:20px}
+.layer ol{margin:6px 0 0;padding-left:20px;font-size:14px;color:#e4dccb}
+.layer ol li{margin:4px 0}
+
+/* collection grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.bottle{border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.bottle .ph{aspect-ratio:1;background:radial-gradient(70% 60% at 50% 60%,rgba(214,178,98,.16),#0b0a08);display:grid;place-items:center}
+.bottle .ph img{width:100%;height:100%;object-fit:cover}
+.bottle .b{padding:10px 11px 12px}
+.bottle .n{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.1}
+.bottle .m{font-size:12.5px;color:var(--muted);margin-top:2px}
+.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+.empty svg{width:56px;height:56px;color:var(--gold);margin-bottom:8px}
+.filters .lbl{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin:10px 0 4px}
+
+/* bars */
+.bar{height:10px;border-radius:9px;background:rgba(214,178,98,.12);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--grad)}
+.brow{display:grid;grid-template-columns:86px 1fr 28px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.brow b{text-align:right;color:var(--gold-hi);font-weight:600}
+.insight{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:8px 0;color:#ece3d0}
+.insight svg{color:var(--gold);margin-top:1px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;background:linear-gradient(180deg,var(--card2),var(--card))}
+.stat b{display:block;font-family:var(--serif);font-size:26px;font-weight:700;color:var(--gold-hi);line-height:1.1}
+.stat span{font-size:12px;color:var(--muted)}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.chart .tt{position:absolute;transform:translate(-50%,-110%);background:#1d1912;border:1px solid var(--line2);border-radius:8px;padding:4px 8px;font-size:12.5px;white-space:nowrap;pointer-events:none}
+
+/* list rows */
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(214,178,98,.12)}
+.li:last-child{border-bottom:0}
+.li .ph{width:46px;height:56px;border-radius:9px;overflow:hidden;background:#0b0a08;flex:none;display:grid;place-items:center}
+.li .ph img{width:100%;height:100%;object-fit:cover}
+.li .t{font-weight:600;font-size:15px}
+.li .s{font-size:12.5px;color:var(--muted)}
+
+/* form */
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:10px 14px;font-size:17px;outline:none}
+.inp:focus{border-color:var(--gold)}
+textarea.inp{min-height:90px;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notechips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;min-height:10px}
+.notechip{display:inline-flex;align-items:center;gap:4px;padding:5px 6px 5px 11px;border-radius:99px;border:1px solid var(--line2);font-size:14px;background:rgba(214,178,98,.06)}
+.notechip.unk{border-style:dashed;color:var(--muted)}
+.notechip button{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+.addnote{display:flex;gap:8px}
+.addnote .inp{min-height:44px;font-size:15px}
+.addnote button{min-width:48px;border-radius:14px;border:1px solid var(--line2);color:var(--gold);font-size:22px}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:4px 0}
+.shot{position:relative;width:84px;height:120px;border-radius:12px;overflow:hidden;border:2px solid transparent;flex:none;background:#0b0a08}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot.sel{border-color:var(--gold)}
+.shot span{position:absolute;left:4px;bottom:4px;font-size:10.5px;background:rgba(0,0,0,.7);padding:2px 6px;border-radius:6px;color:var(--gold-hi)}
+.progress{height:8px;border-radius:9px;background:rgba(214,178,98,.15);overflow:hidden;margin:14px 0 6px}
+.progress i{display:block;height:100%;background:var(--grad);width:0;transition:width .2s}
+.limitbar{height:14px;border-radius:9px;background:rgba(214,178,98,.12);overflow:hidden;border:1px solid var(--line)}
+.limitbar i{display:block;height:100%;background:var(--grad);box-shadow:0 0 14px rgba(214,178,98,.5)}
+
+/* crop */
+.crop{position:relative;width:260px;height:260px;margin:8px auto;border-radius:16px;overflow:hidden;border:1px solid var(--gold);touch-action:none;background:#000}
+.crop img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+
+/* tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(8,7,5,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--safe-b))}
+.tabs .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs button{min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:#a8a090}
+.tabs button.on{color:var(--gold)}
+.tabs button.on svg{fill:rgba(214,178,98,.25)}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{width:100%;max-width:520px;max-height:92vh;max-height:92dvh;overflow:auto;background:linear-gradient(180deg,#17140f,#0c0b08);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:10px 18px calc(22px + var(--safe-b));animation:up .25s cubic-bezier(.2,.8,.2,1)}
+.sheet .grab{width:42px;height:5px;border-radius:9px;background:rgba(214,178,98,.4);margin:0 auto 10px}
+.sheet h2{font-family:var(--serif);color:var(--gold);font-size:26px;text-align:center;margin:4px 0 10px}
+.stars{display:flex;justify-content:center;gap:6px}
+.stars button{width:52px;height:52px;display:grid;place-items:center;color:var(--gold)}
+.stars svg{width:38px;height:38px}
+.stars button.on svg{fill:var(--gold)}
+.stepper{display:flex;align-items:center;gap:14px;justify-content:center}
+.stepper button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);color:var(--gold);font-size:24px}
+.stepper b{font-size:26px;min-width:56px;text-align:center;color:var(--gold-hi)}
+.toast{position:fixed;left:50%;width:max-content;bottom:calc(96px + var(--safe-b));transform:translateX(-50%);background:#1f1a12;border:1px solid var(--gold);color:#f9ecc9;padding:12px 18px;border-radius:14px;z-index:80;font-size:14.5px;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.6);animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+details summary{cursor:pointer;color:var(--muted);font-size:13px;min-height:36px;display:flex;align-items:center}
+.pyr{display:grid;grid-template-columns:60px 1fr;gap:6px 10px;font-size:14.5px}
+.pyr .k{color:var(--gold);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+a{color:var(--gold-hi)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabs" id="tabs"><div class="in">
+  <button data-act="tab" data-tab="home"><svg class="i" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg>Home</button>
+  <button data-act="tab" data-tab="collection"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="9" width="12" height="12" rx="2.5"/><path d="M9.5 9V6.5h5V9M8.5 3.5h7V6.5h-7z"/></svg>Collection</button>
+  <button data-act="tab" data-tab="wishlist"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg>Wishlist</button>
+  <button data-act="tab" data-tab="spend"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>Spending</button>
+  <button data-act="tab" data-tab="more"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Me</button>
+</div></nav>
+<div id="sheet"></div>
+<input type="file" id="filePick" accept="image/*" multiple class="hidden">
+<input type="file" id="importPick" accept="application/json,.json" class="hidden">
+
+<script>
+'use strict';
+/* =====================================================================
+   NOTES DICTIONARY — family + weight (1 airy … 5 heavy)
+   ===================================================================== */
+const FAM = {
+  //            spring summer fall winter | day night | daily work date wedding nightout formal family travel casual
+  citrus:   {s:[.8,1,.4,.15], t:[1,.3],  o:[1,.9,.4,.5,.3,.4,.9,.9,1],  layer:'top',   label:'Citrus'},
+  aquatic:  {s:[.7,1,.3,.1],  t:[1,.3],  o:[.9,.7,.3,.3,.3,.2,.8,.8,1],  layer:'top',   label:'Aquatic'},
+  green:    {s:[1,.8,.4,.2],  t:[1,.3],  o:[.9,.9,.4,.5,.2,.4,.8,.7,.85],layer:'top',   label:'Green'},
+  aromatic: {s:[.85,.6,.7,.45],t:[.9,.6],o:[1,1,.5,.6,.4,.7,.9,.85,.7], layer:'top',   label:'Aromatic'},
+  tea:      {s:[.9,.8,.5,.3], t:[1,.35], o:[1,1,.4,.55,.2,.6,.9,.9,.6],  layer:'heart', label:'Tea'},
+  fruity:   {s:[.9,.9,.4,.2], t:[.8,.5], o:[.8,.5,.7,.5,.8,.2,.75,.7,.85],layer:'top',  label:'Fruity'},
+  powdery:  {s:[.9,.45,.8,.6],t:[.8,.6], o:[.8,1,.6,.8,.3,.9,.8,.6,.3],  layer:'heart', label:'Powdery'},
+  floral:   {s:[1,.6,.5,.3],  t:[.75,.6],o:[.7,.6,.9,.9,.5,.65,.7,.5,.4],layer:'heart', label:'Floral'},
+  white:    {s:[.9,.6,.5,.35],t:[.5,.9], o:[.5,.4,1,1,.8,.75,.5,.4,.2],  layer:'heart', label:'White floral'},
+  spicy:    {s:[.45,.2,1,.8], t:[.45,1], o:[.5,.5,.9,.6,.9,.8,.4,.5,.25],layer:'heart', label:'Spicy'},
+  gourmand: {s:[.3,.1,.8,1],  t:[.3,1],  o:[.4,.3,1,.5,1,.5,.5,.4,.2],   layer:'base',  label:'Gourmand'},
+  amber:    {s:[.2,.1,.8,1],  t:[.2,1],  o:[.3,.3,.9,.65,.9,.9,.4,.3,.1],layer:'base',  label:'Amber'},
+  woody:    {s:[.7,.6,.9,.8], t:[.85,.8],o:[1,.9,.8,.8,.7,.9,.9,.9,.6],  layer:'base',  label:'Woody'},
+  earthy:   {s:[.6,.4,.9,.7], t:[.7,.7], o:[.7,.8,.6,.6,.5,.9,.6,.6,.4], layer:'base',  label:'Earthy'},
+  dark:     {s:[.1,0,.8,1],   t:[.1,1],  o:[.2,.2,.8,.6,.9,1,.3,.3,.1],  layer:'base',  label:'Oud & leather'},
+  musk:     {s:[.8,.8,.8,.8], t:[.9,.9], o:[1,1,.8,.8,.6,.8,1,1,.8],     layer:'base',  label:'Musk / skin'},
+};
+const NOTE_SRC = {
+  citrus:[[1,'bergamot|calabrian bergamot|lemon|sicilian lemon|amalfi lemon|lime|grapefruit|pink grapefruit|mandarin|mandarin orange|green mandarin|tangerine|orange|sweet orange|blood orange|bitter orange|yuzu|citron|pomelo|clementine|kumquat|citrus|citruses|lemon zest|orange zest|bigarade|chinotto|finger lime'],[2,'neroli|petitgrain|lemon verbena|verbena|lemongrass|litsea cubeba']],
+  aquatic:[[1,'sea notes|marine notes|aquatic notes|water notes|ozonic notes|sea water|rain|rain notes|water|marine accord|ocean|sea breeze|air notes'],[2,'sea salt|salt|calone|seaweed|algae|mineral water|salty notes']],
+  green:[[1,'green notes|bamboo|grass|cut grass|green leaves|cucumber|mint|peppermint|spearmint|ivy|aloe vera|cactus|leaves'],[2,'galbanum|violet leaf|fig leaf|tomato leaf|mate|rhubarb|blackcurrant leaf|green sap|pine needles|lentisk|mastic']],
+  aromatic:[[2,'lavender|lavandin|lavender absolute|rosemary|sage|clary sage|thyme|juniper|juniper berries|eucalyptus|fern|tarragon|bay leaf|laurel|myrtle|chamomile|basil|hyssop|marjoram|oregano|geranium|fougere|aromatic notes|shiso|davana'],[3,'artemisia|wormwood|absinthe|angelica']],
+  tea:[[1,'tea|green tea|white tea|matcha|jasmine tea|rooibos'],[2,'black tea|earl grey|earl grey tea|oolong|oolong tea|lapsang souchong']],
+  fruity:[[1,'apple|green apple|pear|melon|watermelon|lychee|litchi|kiwi|grape|pineapple|nectarine|papaya|guava'],[2,'peach|apricot|black currant|blackcurrant|cassis|raspberry|strawberry|blackberry|cherry|mango|passion fruit|passionfruit|fig|red berries|berries|pomegranate|quince|banana|red apple|wild strawberry|blueberry|cranberry'],[3,'plum|prune|dried fruits|candied fruit']],
+  powdery:[[2,'violet|mimosa|powdery notes|rice|cotton flower|aldehydes|cotton|lily of the valley'],[3,'iris|orris|orris root|orris butter|heliotrope|carrot seeds|carrot seed|makeup accord|lipstick']],
+  floral:[[1,'freesia|water lily|lotus|cherry blossom|sakura|apple blossom|plum blossom|cyclamen|wisteria|linden|linden blossom|sunflower|floral notes|flowers|petals|lilac|hibiscus|osmanthus|poppy|camellia|peony|magnolia|honeysuckle|orchid|lily|hyacinth'],[2,'rose|damask rose|bulgarian rose|turkish rose|rose de mai|centifolia rose|may rose|rose absolute|rose petals|taif rose|pink rose|red rose|carnation|geranium bourbon|immortelle|helichrysum|broom|daffodil|tagetes|marigold|violet flower|black orchid']],
+  white:[[2,'orange blossom|lily|white flowers|tiare|tiare flower|frangipani|champaca|plumeria|lily of the nile'],[3,'jasmine|jasmine sambac|sambac jasmine|jasmine absolute|gardenia|ylang ylang|ylang-ylang|narcissus|egyptian jasmine|indian jasmine'],[4,'tuberose']],
+  spicy:[[2,'cardamom|pink pepper|black pepper|pepper|ginger|coriander|star anise|anise|aniseed|elemi|szechuan pepper|sichuan pepper|caraway|bay|white pepper|cardamon'],[3,'saffron|cinnamon|clove|cloves|nutmeg|allspice|pimento|chili|chili pepper|spices|spicy notes|cassia|mace'],[4,'cumin']],
+  gourmand:[[2,'milk|almond milk|rice milk|sugar|cream'],[3,'vanilla|bourbon vanilla|madagascar vanilla|vanilla bean|vanilla absolute|tonka bean|tonka|tonka beans|almond|bitter almond|hazelnut|pistachio|chestnut|coconut|whipped cream|marshmallow|cotton candy|licorice|liquorice|maple|bread|cookie|ice cream|brown sugar|mate tea|cacao pod'],[4,'caramel|chocolate|dark chocolate|cocoa|coffee|espresso|praline|honey|rum|cognac|whiskey|whisky|bourbon|toffee|butterscotch|tiramisu|gingerbread|popcorn|date|dates|benzoin siam']],
+  amber:[[3,'amber|ambery notes|immortelle absolute|cistus|copal|balsam|balsams|resins|sweet amber|golden amber'],[4,'benzoin|labdanum|myrrh|styrax|tolu balsam|peru balsam|opoponax|elemi resin|ambergris accord|amber accord']],
+  woody:[[2,'cypress|pine|fir|driftwood|rosewood|papyrus|hinoki|bamboo wood|birch|birch leaf|juniper wood|oak|white woods|light woods'],[3,'cedar|cedarwood|virginia cedar|atlas cedar|texas cedar|sandalwood|mysore sandalwood|australian sandalwood|vetiver|haitian vetiver|guaiac wood|guaiacwood|teak|ebony|ebony wood|cypriol|nagarmotha|woody notes|woods|akigalawood|palo santo|amberwood|ambery woods|woody accord|cashmere wood|precious woods|mahogany|fir balsam|pine resin'],[4,'smoked woods|dark woods']],
+  earthy:[[2,'mineral notes|flint|clay|wet earth'],[3,'oakmoss|oak moss|moss|tree moss|earthy notes|soil|earth|hay|beeswax|mushroom'],[4,'truffle|black truffle']],
+  dark:[[3,'suede|cannabis|leather accord'],[4,'leather|black leather|tobacco|tobacco leaf|tobacco blossom|incense|frankincense|olibanum|patchouli|indonesian patchouli|smoke|smoky notes|tar|animalic notes|agarwood|oud wood|oudh|aoud'],[5,'oud|birch tar|cade|castoreum|civet|agarwood oud|black oud|laotian oud|cambodian oud']],
+  musk:[[2,'musk|white musk|musks|clean musk|ambrette|ambrette seeds|iso e super|skin|skin musk|cetalox|habanolide|galaxolide|muscenone|velvet musk'],[3,'ambroxan|ambrox|cashmeran|ambergris|grey ambergris|amber musk|musky notes']],
+};
+const NOTES = new Map();   // normalized name -> {name, fam, w}
+const norm = s => (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const titleCase = s => s.replace(/\b([a-z])/g,(m,c)=>c.toUpperCase()).replace(/\bDe\b/g,'de').replace(/\bOf\b/g,'of').replace(/\bThe\b(?!^)/g,'the');
+for (const [fam, groups] of Object.entries(NOTE_SRC)) for (const [w, list] of groups) for (const n of list.split('|')) {
+  const k = norm(n); if (!NOTES.has(k)) NOTES.set(k, {name: titleCase(n), fam, w});
+}
+function lookupNote(n){
+  const k = norm(n); if (!k) return null;
+  return NOTES.get(k) || NOTES.get(k.replace(/s$/,'')) || NOTES.get(k.replace(/ (absolute|essence|oil|accord|extract)$/,'')) || null;
+}
+const NOTE_COUNT = NOTES.size;
+
+const BRANDS = ['Chanel','Christian Dior','Dior','Tom Ford','Yves Saint Laurent','YSL','Giorgio Armani','Armani','Creed','Parfums de Marly','Maison Francis Kurkdjian','Byredo','Le Labo','Jo Malone','Guerlain','Hermès','Hermes','Prada','Versace','Dolce & Gabbana','Dolce&Gabbana','Gucci','Givenchy','Paco Rabanne','Rabanne','Jean Paul Gaultier','Viktor&Rolf','Viktor & Rolf','Valentino','Burberry','Montblanc','Mont Blanc','Azzaro','Hugo Boss','Boss','Calvin Klein','Carolina Herrera','Lancôme','Lancome','Narciso Rodriguez','Mugler','Thierry Mugler','Kilian','By Kilian','Xerjoff','Amouage','Initio','Nishane','Roja Parfums','Roja Dove','Penhaligon\'s','Diptyque','Maison Margiela','Acqua di Parma','Bvlgari','Bulgari','Cartier','Louis Vuitton','Frederic Malle','Serge Lutens','Montale','Mancera','Bond No. 9','Zara','Lattafa','Armaf','Rasasi','Ajmal','Al Haramain','Afnan','Memo Paris','Ex Nihilo','Kayali','Juliette Has a Gun','Glossier','Marc Jacobs','Michael Kors','Ralph Lauren','Tommy Hilfiger','Davidoff','Issey Miyake','Kenzo','Lacoste','Abercrombie & Fitch','Hollister','Bath & Body Works','Victoria\'s Secret','Ariana Grande','Loewe','Celine','Chloé','Chloe','Escada','Moschino','Coach','Salvatore Ferragamo','Ferragamo','Bentley','Jimmy Choo','Tiziana Terenzi','Clive Christian','Orto Parisi','Nasomatto','Goldfield & Banks','Essential Parfums','Ellis Brooklyn','Sol de Janeiro','Maison Crivelli','Atelier Cologne','Zoologist','Vilhelm Parfumerie','BDK Parfums','Matiere Premiere','Etat Libre d\'Orange','Imaginary Authors','D.S. & Durga','Commodity','Phlur','Jean Paul Gaultier','Elizabeth Arden','Estée Lauder','Estee Lauder','Clinique','Bottega Veneta','Alexander McQueen','Mancera','Montale','Swiss Arabian','Rasasi','French Avenue','Fragrance World','Maison Alhambra','Parfums Vintage','Mercedes-Benz','Ferrari','Nautica','Guess','Diesel','John Varvatos','Bortnikoff','Hiram Green','Mizensir','Profumum Roma','Sospiro','Marc-Antoine Barrois','Louis Vuitton','Fugazzi','Van Cleef & Arpels','Tiffany & Co.','Boucheron','Lalique','Nina Ricci','Rochas','Lolita Lempicka','Kenneth Cole'];
+const BRANDS_N = [...new Set(BRANDS)].map(b=>({b, k:norm(b)})).sort((a,b)=>b.k.length-a.k.length);
+
+/* =====================================================================
+   CONSTANTS
+   ===================================================================== */
+const SEASONS = ['spring','summer','fall','winter'];
+const TIMES = ['day','night'];
+const OCCS = ['daily','work','date','wedding','nightout','formal','family','travel','casual'];
+const OCC_LABEL = {daily:'Daily',work:'Work',date:'Date',wedding:'Wedding',nightout:'Night out',formal:'Formal',family:'Family',travel:'Travel',casual:'Gym/Casual'};
+const OCC_NOUN = {daily:'everyday wear',work:'work',date:'dates',wedding:'weddings',nightout:'nights out',formal:'formal events',family:'family time',travel:'travel',casual:'casual days'};
+const OCC_LAST = {wedding:'to the last wedding',date:'on your last date',formal:'to the last formal event',nightout:'on your last night out',family:'to the last family gathering',travel:'on your last trip'};
+const OCC_REASON = {daily:'Easy, versatile everyday wear.',work:'Clean and office-safe.',date:'Alluring up close — made for a date.',wedding:'Polished and elegant for a wedding.',nightout:'Has the presence for a night out.',formal:'Refined enough for formal dress.',family:'Soft and familiar — family friendly.',travel:'Versatile and easy for long travel days.',casual:'Relaxed and fresh for casual or the gym.'};
+const STRENGTHS = ['quiet','moderate','loud'];
+const CONCS = ['EDC','EDT','EDP','Parfum','Extrait'];
+const CONC_LABEL = {EDC:'Eau de Cologne',EDT:'Eau de Toilette',EDP:'Eau de Parfum',Parfum:'Parfum',Extrait:'Extrait de Parfum','':''};
+const CONC_OFF = {EDC:-.8,EDT:-.3,EDP:.3,Parfum:.6,Extrait:.9,'':0};
+const GROUPS = {Fresh:['citrus','aquatic','green'],Aromatic:['aromatic','tea'],Floral:['floral','white'],Powdery:['powdery'],Fruity:['fruity'],Spicy:['spicy'],Sweet:['gourmand','amber'],Woody:['woody','earthy'],Dark:['dark'],Musky:['musk']};
+const FAM2GROUP = {}; for (const [g,fs] of Object.entries(GROUPS)) fs.forEach(f=>FAM2GROUP[f]=g);
+const LOUD_LABEL = ['Quiet luxury','Noticed','Fills the room'];
+
+/* =====================================================================
+   ICONS
+   ===================================================================== */
+const I = {
+  bottle:'<svg class="i" viewBox="0 0 24 24"><rect x="6" y="9" width="12" height="12" rx="2.5"/><path d="M9.5 9V6.5h5V9M8.5 3.5h7V6.5h-7z"/></svg>',
+  back:'<svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  chev:'<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+  right:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  plus:'<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  cal:'<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  sun:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>',
+  moon:'<svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+  cloud:'<svg class="i" viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 11a3.8 3.8 0 0 0 1 7.5z"/></svg>',
+  sound:'<svg class="i" viewBox="0 0 24 24"><path d="M3 10v4M7 8v8M11 11v2"/><path d="M15 8.5a5 5 0 0 1 0 7M18 6a9 9 0 0 1 0 12"/></svg>',
+  home:'<svg class="i" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg>',
+  door:'<svg class="i" viewBox="0 0 24 24"><path d="M5 21V4h11v17M3 21h18M13 12.5h.01"/></svg>',
+  spark:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
+  dice:'<svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r=".8" fill="currentColor"/><circle cx="15" cy="15" r=".8" fill="currentColor"/><circle cx="15" cy="9" r=".8" fill="currentColor"/><circle cx="9" cy="15" r=".8" fill="currentColor"/></svg>',
+  clock:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  mist:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="11" width="9" height="10" rx="2"/><path d="M11.5 11V8.5h4V11M12 6h3M5.5 6.5l-2-1M5 9H3M5.5 11.5l-2 1"/></svg>',
+  star:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>',
+  check:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  heart:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg>',
+  share:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7.5h14V12"/></svg>',
+  x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  pin:'<svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+  layers:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg>',
+  info:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>',
+  scale:'<svg class="i" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M4 8h16M7 8l-3 6a3 3 0 0 0 6 0zM17 8l-3 6a3 3 0 0 0 6 0z"/></svg>',
+  edit:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  img:'<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>',
+};
+const LOGO = `<svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7df9c"/><stop offset=".55" stop-color="#d6b262"/><stop offset="1" stop-color="#a47c36"/></linearGradient></defs><rect x="22" y="6" width="16" height="7" rx="1.2" fill="url(#lg)"/><rect x="26" y="13" width="8" height="5" fill="url(#lg)" opacity=".85"/><path d="M17 22a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v28a6 6 0 0 1-6 6H23a6 6 0 0 1-6-6z" stroke="url(#lg)" stroke-width="2"/><path d="M30 44c-3-2-5-5-5-8 2 0 4 1 5 3 1-2 3-3 5-3 0 3-2 6-5 8z" stroke="url(#lg)" stroke-width="1.3"/><path d="M30 44c-.8-3-.8-6 0-9 .8 3 .8 6 0 9z" stroke="url(#lg)" stroke-width="1.3"/><path d="M45 18c4-2 8-2 12 0M46 23c3-1.5 6-1.5 9 0" stroke="url(#lg)" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+const PH = `<svg viewBox="0 0 60 80" width="56" height="74" fill="none" stroke="#c9a457" stroke-width="1.4"><rect x="22" y="6" width="16" height="9" rx="1.5"/><rect x="26" y="15" width="8" height="6"/><rect x="10" y="21" width="40" height="52" rx="7"/><path d="M30 55c-3-2-5-5-5-8 2 0 4 1 5 3 1-2 3-3 5-3 0 3-2 6-5 8z"/></svg>`;
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+const pad = n => String(n).padStart(2,'0');
+const dayKey = d => { d = new Date(d); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const daysBetween = (a,b) => Math.round((new Date(dayKey(b)+'T12:00') - new Date(dayKey(a)+'T12:00'))/864e5);
+const money = n => '$' + (Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits: n%1?2:0, maximumFractionDigits:2});
+const fmtDate = d => new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year: new Date(d).getFullYear()===new Date().getFullYear()?undefined:'numeric'});
+const photoHTML = p => p && p.photo ? `<img src="${p.photo}" alt="">` : PH;
+const list = a => a.length<=1 ? (a[0]||'') : a.slice(0,-1).join(', ') + ' and ' + a[a.length-1];
+function toast(msg, ms=2600){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(), ms); }
+
+/* =====================================================================
+   STORAGE — IndexedDB (photos included)
+   ===================================================================== */
+const DB = {
+  db:null,
+  open(){ return new Promise((res,rej)=>{ const r=indexedDB.open('signature-scent',1);
+    r.onupgradeneeded=()=>{ const d=r.result; ['perfumes','wears'].forEach(s=>d.objectStoreNames.contains(s)||d.createObjectStore(s,{keyPath:'id'})); d.objectStoreNames.contains('kv')||d.createObjectStore('kv',{keyPath:'k'}); };
+    r.onsuccess=()=>{ this.db=r.result; res(); }; r.onerror=()=>rej(r.error); }); },
+  tx(store, mode, fn){ return new Promise((res,rej)=>{ const t=this.db.transaction(store,mode); const s=t.objectStore(store); const out=fn(s); t.oncomplete=()=>res(out && out.result !== undefined ? out.result : out); t.onerror=()=>rej(t.error); }); },
+  all(store){ return new Promise((res,rej)=>{ const r=this.db.transaction(store).objectStore(store).getAll(); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); },
+  put(store, v){ return this.tx(store,'readwrite',s=>{ s.put(v); }); },
+  del(store, id){ return this.tx(store,'readwrite',s=>{ s.delete(id); }); },
+  clear(store){ return this.tx(store,'readwrite',s=>{ s.clear(); }); },
+};
+const S = { perfumes:[], wears:[], kv:{} };
+async function loadAll(){ S.perfumes = await DB.all('perfumes'); S.wears = await DB.all('wears'); (await DB.all('kv')).forEach(r=>S.kv[r.k]=r.v); }
+async function savePerfume(p){ p.updated = Date.now(); const i=S.perfumes.findIndex(x=>x.id===p.id); i>=0?S.perfumes[i]=p:S.perfumes.push(p); await DB.put('perfumes', p); }
+async function saveWear(w){ const i=S.wears.findIndex(x=>x.id===w.id); i>=0?S.wears[i]=w:S.wears.push(w); await DB.put('wears', w); }
+async function setKV(k,v){ S.kv[k]=v; await DB.put('kv',{k,v}); }
+const owned = () => S.perfumes.filter(p=>p.owned);
+const wished = () => S.perfumes.filter(p=>!p.owned);
+const byId = id => S.perfumes.find(p=>p.id===id);
+
+/* =====================================================================
+   PROFILE ENGINE — notes + concentration → seasons, time, occasions, strength
+   ===================================================================== */
+const POS = {top:.7, heart:1, base:1.35};
+const profCache = new Map();
+function profile(p){
+  const key = p.id + ':' + (p.updated||0);
+  if (p.id && profCache.has(key)) return profCache.get(key);
+  const famC = {}; let total=0, hSum=0, hW=0; const notes=[];
+  for (const layer of ['top','heart','base']) for (const n of (p[layer]||[])) {
+    const e = lookupNote(n); if (!e) continue;
+    const c = POS[layer]*(0.5+0.25*e.w);
+    famC[e.fam]=(famC[e.fam]||0)+c; total+=c; hSum+=e.w*POS[layer]; hW+=POS[layer];
+    notes.push({name:e.name, fam:e.fam, w:e.w, layer, c});
+  }
+  const sc = {season:{}, time:{}, occ:{}};
+  const known = total>0;
+  SEASONS.forEach((s,i)=>sc.season[s] = known ? Object.entries(famC).reduce((a,[f,c])=>a+c*FAM[f].s[i],0)/total : .6);
+  TIMES.forEach((s,i)=>sc.time[s] = known ? Object.entries(famC).reduce((a,[f,c])=>a+c*FAM[f].t[i],0)/total : .7);
+  OCCS.forEach((s,i)=>sc.occ[s] = known ? Object.entries(famC).reduce((a,[f,c])=>a+c*FAM[f].o[i],0)/total : .6);
+  let h = known ? hSum/hW : 2.8;
+  h = clamp(h + (CONC_OFF[p.conc||'']||0), 1, 5);
+  const adj = (h-2.8)*0.1;
+  sc.season.summer = clamp(sc.season.summer - adj*1.5,0,1); sc.season.spring = clamp(sc.season.spring - adj*.5,0,1);
+  sc.season.fall = clamp(sc.season.fall + adj*.5,0,1); sc.season.winter = clamp(sc.season.winter + adj*1.2,0,1);
+  sc.time.night = clamp(sc.time.night + adj,0,1); sc.time.day = clamp(sc.time.day - adj,0,1);
+  const strengthNum = clamp((h-1.6)/2.6*2, 0, 2);
+  const autoStrength = strengthNum<.67?'quiet':strengthNum<1.34?'moderate':'loud';
+  const pickOn = (obj, thr, min) => { let on = Object.keys(obj).filter(k=>obj[k]>=thr); if (on.length<min) on = Object.keys(obj).sort((a,b)=>obj[b]-obj[a]).slice(0,min); return on; };
+  const auto = { seasons: pickOn(sc.season,.55,1), time: pickOn(sc.time,.55,1), occ: pickOn(sc.occ,.62,2), strength:autoStrength };
+  const ov = p.ov || {};
+  const tags = { seasons: ov.seasons||auto.seasons, time: ov.time||auto.time, occ: ov.occ||auto.occ, strength: ov.strength||autoStrength };
+  // numeric scores that respect overrides (override always wins)
+  const eff = {season:{}, time:{}, occ:{}};
+  SEASONS.forEach(s=>eff.season[s] = ov.seasons ? (ov.seasons.includes(s)?1:.12) : sc.season[s]);
+  TIMES.forEach(s=>eff.time[s] = ov.time ? (ov.time.includes(s)?1:.15) : sc.time[s]);
+  OCCS.forEach(s=>eff.occ[s] = ov.occ ? (ov.occ.includes(s)?1:.2) : sc.occ[s]);
+  const effStrength = ov.strength ? {quiet:.3,moderate:1,loud:1.8}[ov.strength] : strengthNum;
+  const groups = {}; Object.entries(famC).forEach(([f,c])=>groups[FAM2GROUP[f]]=(groups[FAM2GROUP[f]]||0)+c/total);
+  const domFam = Object.keys(famC).sort((a,b)=>famC[b]-famC[a])[0] || null;
+  const domGroup = Object.keys(groups).sort((a,b)=>groups[b]-groups[a])[0] || null;
+  const out = { famC, total, notes, sc, h, strengthNum, auto, tags, eff, effStrength, groups, domFam, domGroup, known };
+  out.why = whyLine(out);
+  if (p.id) profCache.set(key, out);
+  return out;
+}
+function seasonText(ss){
+  const s = new Set(ss);
+  if (s.size===4) return 'year-round';
+  if (s.size===3) return !s.has('summer') ? 'anything but heat' : !s.has('winter') ? 'all but the coldest days' : 'most weather';
+  if (s.has('summer') && s.has('spring')) return 'warm weather';
+  if (s.has('summer') && s.size===1) return 'hot weather';
+  if (s.has('winter') && (s.size===1 || s.has('fall'))) return 'cold weather';
+  if (s.has('fall') && s.size===1) return 'cool weather';
+  if (s.has('summer') && s.has('fall')) return 'late summer into fall';
+  if (s.has('spring') && s.has('winter')) return 'crisp days';
+  return 'mild weather';
+}
+function whyLine(pr){
+  if (!pr.known) return 'Add notes to build a profile.';
+  const top = [...pr.notes].sort((a,b)=>b.c-a.c);
+  const picked = []; for (const n of top) { if (!picked.find(x=>x.name===n.name)) picked.push(n); if (picked.length===2) break; }
+  const h = pr.h; const fresh = ['citrus','aquatic','green','tea'].includes(pr.domFam);
+  const adj = h>=3.7 ? 'Heavy' : h>=3.0 ? 'Warm' : fresh ? 'Fresh' : h>=2.3 ? 'Smooth' : 'Airy';
+  const layers = picked.map(n=>n.layer); const lay = layers.every(l=>l==='base') ? ' base' : layers.every(l=>l==='top') ? ' opening' : layers.every(l=>l==='heart') ? ' heart' : '';
+  const t = pr.tags.time.length===2 ? 'day or night' : pr.tags.time[0]==='day' ? 'daytime' : 'night';
+  return `${adj} ${list(picked.map(n=>n.name.toLowerCase()))}${lay}: ${t} and ${seasonText(pr.tags.seasons)}.`;
+}
+
+/* =====================================================================
+   PICKING — context scoring, learning, sprays, layering
+   ===================================================================== */
+function seasonWeights(t){ const c={spring:66,summer:86,fall:54,winter:34}; const w={}; SEASONS.forEach(s=>w[s]=Math.max(0,1-Math.abs(t-c[s])/22)); if(t>=86) w.summer=1; if(t<=34) w.winter=1; return w; }
+function wearsOf(id){ return S.wears.filter(w=>w.perfumeIds.includes(id)).sort((a,b)=>b.date.localeCompare(a.date)); }
+function learned(p, ctx){
+  const rated = wearsOf(p.id).filter(w=>w.rating);
+  let sw=0, sd=0, loudSum=0, loudN=0, shortHits=0, compl=0, occStars=[];
+  for (const w of rated) {
+    const r = w.rating;
+    const sim = (ctx.occasion ? (w.occasion===ctx.occasion?1:.35) : .6) * (1 - Math.min(1, Math.abs((w.weather?.tempF??70)-ctx.tempF)/40));
+    let d = (r.stars-3)/2; if (r.compliments>0) d += .15 + .04*Math.min(r.compliments,5);
+    sw += sim; sd += sim*d;
+    if (r.loud!=null) { loudSum += r.loud; loudN++; }
+    if (r.hours!=null && r.hours<4) shortHits++;
+    if (w.occasion===ctx.occasion) { occStars.push(r.stars); compl += r.compliments||0; }
+  }
+  const adj = sw ? 0.2*(sd/sw)*Math.min(1, sw/1.5) : 0;
+  return { adj, loudAvg: loudN? loudSum/loudN : null, loudN, shortHits, n: rated.length, occAvg: occStars.length ? occStars.reduce((a,b)=>a+b,0)/occStars.length : null, occN: occStars.length, compl };
+}
+function lastWornDays(id){ const w = wearsOf(id)[0]; return w ? daysBetween(w.date, new Date()) : null; }
+function scorePerfume(p, ctx){
+  const pr = profile(p); const t = ctx.tempF, hum = ctx.humidity??50;
+  const sw = seasonWeights(t); const swSum = SEASONS.reduce((a,s)=>a+sw[s],0)||1;
+  const seasonFit = SEASONS.reduce((a,s)=>a+sw[s]*pr.eff.season[s],0)/swSum;
+  const h01 = (pr.h-1)/4;
+  const heat = Math.max(0,(t-78)/17), humidF = 1+Math.max(0,(hum-55)/45)*.6;
+  const hHeavy = Math.max(0,(pr.h-2.2)/2.8);
+  const heatPen = Math.min(.5, hHeavy*heat*humidF*.45);
+  const cold = Math.max(0,(52-t)/30); const coldAdj = (h01-.4)*cold*.35;
+  const weatherFit = clamp(seasonFit - heatPen + coldAdj, 0, 1);
+  const timeFit = pr.eff.time[ctx.isDay?'day':'night'];
+  const occFit = ctx.occasion ? pr.eff.occ[ctx.occasion] : null;
+  const L = learned(p, ctx);
+  let strength = pr.effStrength;
+  if (L.loudAvg!=null && !(p.ov&&p.ov.strength)) { const k = L.loudN/(L.loudN+1); strength = strength*(1-k) + L.loudAvg*k; }
+  let perceived = strength + (ctx.setting==='indoors'?.2:ctx.setting==='outdoors'?-.2:0) + .15*heat*humidF;
+  const loudFit = 1 - Math.min(1, Math.abs(ctx.loud - perceived)/2);
+  let base = ctx.occasion ? .30*weatherFit + .15*timeFit + .30*occFit + .25*loudFit : .45*weatherFit + .30*timeFit + .25*loudFit;
+  const lwd = lastWornDays(p.id);
+  const recency = lwd==null ? 0 : ({0:-.6,1:-.5,2:-.35,3:-.2}[lwd] ?? 0);
+  const longPen = (L.shortHits && ['wedding','formal','travel','work'].includes(ctx.occasion)) ? -.05 : 0;
+  const score = base + L.adj + recency + longPen;
+  // flag: wore this to the last <occasion>
+  let flag = null;
+  if (ctx.occasion && OCC_LAST[ctx.occasion]) { const last = S.wears.filter(w=>w.occasion===ctx.occasion).sort((a,b)=>b.date.localeCompare(a.date))[0]; if (last && last.perfumeIds.includes(p.id)) flag = `You wore this ${OCC_LAST[ctx.occasion]} (${fmtDate(last.date)})`; }
+  if (lwd!=null && lwd<=3) flag = (flag? flag+' · ' : '') + (lwd===0?'Already worn today':lwd===1?'Worn yesterday':`Worn ${lwd} days ago`);
+  return { p, pr, score, weatherFit, timeFit, occFit, loudFit, strength, perceived, L, flag, lwd };
+}
+function reasons(r, ctx){
+  const out = []; const {pr, p} = r; const t = Math.round(ctx.tempF);
+  const light = pr.notes.filter(n=>n.w<=2).sort((a,b)=>b.c-a.c).map(n=>n.name.toLowerCase());
+  const heavy = pr.notes.filter(n=>n.w>=3).sort((a,b)=>b.c-a.c).map(n=>n.name.toLowerCase());
+  const u = a => [...new Set(a)].slice(0,2);
+  if (r.weatherFit>=.68) {
+    if (t>=80 && light.length) out.push(`Light ${list(u(light))} stay crisp in ${t}°F${ctx.humidity>=65?' humid':''} heat.`);
+    else if (t<52 && heavy.length) out.push(`Warm ${list(u(heavy))} bloom in ${t}°F cold.`);
+    else out.push(`A comfortable match for ${t}°F.`);
+  } else if (r.weatherFit<.45) out.push(t>=75 ? `On the heavy side for ${t}°F — keep sprays light.` : `A little light for ${t}°F — add a spray to clothes.`);
+  if (ctx.occasion && r.occFit>=.72) out.push(OCC_REASON[ctx.occasion]);
+  const d = r.perceived - ctx.loud;
+  if (Math.abs(d)<.7) out.push(ctx.loud<.67 ? 'Sits close to the skin — quiet luxury.' : ctx.loud<1.34 ? 'Projects enough to be noticed.' : 'Big projection that fills the room.');
+  else if (d>0) out.push('Runs louder than you asked — fewer sprays.');
+  else out.push('Softer than you asked — the spray count makes up for it.');
+  if (r.L.occN) out.push(`You rated it ${r.L.occAvg.toFixed(1).replace('.0','')}★ for ${OCC_NOUN[ctx.occasion]}${r.L.compl?` · ${r.L.compl} compliment${r.L.compl>1?'s':''}`:''}.`);
+  else if (r.L.n && r.L.adj>.05) out.push('You have rated it highly before.');
+  return out.slice(0,3).join(' ');
+}
+function sprays(strength, conc, ctx, opts={}){
+  const t = ctx.tempF, hum = ctx.humidity??50;
+  let n = Math.round(4 - strength);
+  n += Math.round((ctx.loud-1)*1.2);
+  let wx = 0, tip = '';
+  if (t>=85) wx--; if (t>=78 && hum>=65 && strength>1) wx--;
+  if (t<50 && hum<45) wx++; if (t<35) wx++;
+  wx = clamp(wx,-2,1); n += wx;
+  if (ctx.setting==='indoors' && strength>1.2) n--;
+  if (ctx.setting==='outdoors' && t<85) n++;
+  if (conc==='Extrait') n--; if (conc==='EDC') n++;
+  n = clamp(n, opts.min || (strength<1.5 ? 2 : 1), 8);
+  if (wx<0) tip = hum>=65 ? 'Heat and humidity amplify scent — keep it light.' : 'Heat makes scent project faster — go easy.';
+  else if (wx>0) tip = 'Cold, dry air mutes scent — one extra spray.';
+  else if (ctx.setting==='indoors') tip = 'Indoors scent lingers — keep it close.';
+  else if (ctx.setting==='outdoors') tip = 'Outdoors it disperses — clothes hold it longer.';
+  else if (ctx.loud<.67) tip = 'Spray and let it dry — don\'t rub.';
+  const quiet = ctx.loud<.67, hot = t>=80, coldW = t<55, loud = ctx.loud>=1.34;
+  const order = quiet ? [['chest',1],['wrists',2],['nape',1],['neck',2]]
+    : hot ? [['chest',2],['nape',1],['wrists',2],['neck',2]]
+    : coldW ? [['neck',2],['chest',1],['clothes',2],['wrists',2]]
+    : loud ? [['neck',2],['chest',2],['clothes',2],['wrists',2]]
+    : [['neck',2],['chest',2],['wrists',2]];
+  let left = n; const alloc = [];
+  for (const [k,cap] of order) { if (!left) break; const g = Math.min(cap,left); alloc.push([k,g]); left -= g; }
+  if (left) { const c = alloc.find(a=>a[0]==='clothes'); c ? c[1]+=left : alloc.push(['clothes',left]); }
+  const shirt = quiet || hot;
+  const txt = alloc.map(([k,g]) => ({
+    neck: g===2 ? 'one on each side of your neck' : '1 on the side of your neck',
+    chest: `${g} on your chest${shirt?' (under your shirt)':''}`,
+    wrists: g===2 ? 'one on each wrist' : '1 on a wrist (dab, don\'t rub)',
+    nape: '1 on the back of your neck',
+    clothes: `${g} on your clothes (${coldW?'scarf or collar':'collar or jacket'})`,
+  }[k]));
+  return { n, alloc, text: `${n} spray${n>1?'s':''}: ${list(txt)}.`, tip };
+}
+function rankFor(ctx, pool){ return (pool||owned()).map(p=>scorePerfume(p, ctx)).sort((a,b)=>b.score-a.score); }
+const COMPAT = [['musk','*',.15],['woody','citrus',.12],['woody','aromatic',.12],['woody','spicy',.1],['woody','floral',.1],['woody','aquatic',.06],['amber','spicy',.12],['amber','floral',.1],['amber','woody',.12],['gourmand','spicy',.12],['gourmand','fruity',.08],['gourmand','floral',.06],['gourmand','woody',.08],['dark','floral',.12],['dark','amber',.12],['dark','spicy',.1],['dark','woody',.1],['citrus','aromatic',.08],['citrus','tea',.08],['powdery','woody',.1],['powdery','musk',.1],['white','woody',.08],['earthy','citrus',.08],['gourmand','aquatic',-.25],['dark','aquatic',-.25],['dark','fruity',-.12],['gourmand','citrus',-.05],['dark','citrus',-.05],['amber','aquatic',-.18]];
+function compat(a,b){ if (!a||!b) return 0; if (a===b) return .06; let v=0; for (const [x,y,s] of COMPAT) if ((x===a&&(y===b||y==='*'))||(x===b&&(y===a||y==='*'))) v+=s; return v; }
+function layerCombos(ranked, ctx){
+  const pool = ranked.filter(r=>r.score>.35 && r.pr.known).slice(0,6);
+  if (pool.length<2) return [];
+  const evalCombo = arr => {
+    const sorted = [...arr].sort((a,b)=>b.pr.h-a.pr.h);
+    let c=0; for (let i=0;i<sorted.length;i++) for (let j=i+1;j<sorted.length;j++) c += compat(sorted[i].pr.domFam, sorted[j].pr.domFam);
+    c /= (sorted.length*(sorted.length-1)/2);
+    const strs = sorted.map(r=>r.strength).sort((a,b)=>b-a);
+    const comb = strs[0] + .25*strs.slice(1).reduce((a,b)=>a+b,0);
+    const avg = sorted.reduce((a,r)=>a+r.score,0)/sorted.length;
+    const distinct = new Set(sorted.map(r=>r.pr.domFam)).size===sorted.length ? .04 : 0;
+    return { items: sorted, score: avg + c + distinct - Math.abs(Math.min(2,comb)-ctx.loud)*.1 - (sorted.length===3?.03:0), comb: Math.min(2.2,comb), c };
+  };
+  const pairs=[], triples=[];
+  for (let i=0;i<pool.length;i++) for (let j=i+1;j<pool.length;j++) { pairs.push(evalCombo([pool[i],pool[j]])); for (let k=j+1;k<Math.min(pool.length,5);k++) triples.push(evalCombo([pool[i],pool[j],pool[k]])); }
+  pairs.sort((a,b)=>b.score-a.score); triples.sort((a,b)=>b.score-a.score);
+  const out = [];
+  if (pairs[0] && pairs[0].c>=0) out.push(pairs[0]);
+  const tri = triples.find(t=>t.c>0.04);
+  if (tri && tri.score >= (pairs[0]?.score||0) - .08) out.push(tri);
+  else { const p2 = pairs.find(p=>p!==pairs[0] && p.c>=0 && !p.items.every(r=>pairs[0].items.includes(r))); if (p2 && out.length) out.push(p2); }
+  return out.slice(0,2).map(c=>describeCombo(c, ctx));
+}
+function describeCombo(c, ctx){
+  const total = Math.max(c.items.length, sprays(c.comb, '', ctx).n);
+  const n = c.items.length; const counts = [];
+  if (n===2) { const b = Math.max(1, Math.floor(total/2)); counts.push(b, Math.max(1,total-b)); }
+  else { const b = Math.max(1, Math.floor(total/3)); const m = Math.max(1, Math.floor(total/3)); counts.push(b, m, Math.max(1,total-b-m)); }
+  const chest = ctx.tempF>=80||ctx.loud<.67 ? 'your chest (under your shirt)' : 'your chest';
+  const where = n===2 ? [chest,'the sides of your neck'] : [chest,'your wrists','the sides of your neck'];
+  const steps = c.items.map((r,i)=>`<b>${esc(r.p.name)}</b> — ${counts[i]} spray${counts[i]>1?'s':''} on ${where[i]}${i<n-1?'. Let it dry 30 seconds.':'.'}`);
+  const baseN = c.items[0].pr.notes.filter(x=>x.layer==='base').sort((a,b)=>b.c-a.c)[0] || c.items[0].pr.notes[0];
+  const last = c.items[n-1]; const topN = last.pr.notes.filter(x=>x.layer==='top').sort((a,b)=>b.c-a.c)[0] || last.pr.notes[0];
+  let why = `${c.items[0].p.name}'s ${baseN.name.toLowerCase()} anchors ${last.p.name}'s ${topN.name.toLowerCase()} so the bright part lasts longer.`;
+  if (n===3) why = `${c.items[0].p.name} builds the base, ${c.items[1].p.name} adds the heart, and ${last.p.name}'s ${topN.name.toLowerCase()} goes on last to open it up.`;
+  return { items: c.items, steps, why, total };
+}
+
+/* =====================================================================
+   WEATHER — Open-Meteo, no key
+   ===================================================================== */
+const WX_DESC = c => c===0?'Clear':c<=2?'Partly cloudy':c===3?'Cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'Thunderstorm';
+async function fetchWeather(lat, lon, place, source='auto'){
+  const u = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=temperature_2m,relative_humidity_2m,is_day,weather_code&temperature_unit=fahrenheit&timezone=auto`;
+  const r = await fetch(u); if (!r.ok) throw new Error('weather '+r.status);
+  const j = await r.json(); const c = j.current;
+  const w = { tempF: Math.round(c.temperature_2m), humidity: Math.round(c.relative_humidity_2m), isDay: !!c.is_day, code: c.weather_code, place, source, at: Date.now(), lat, lon };
+  await setKV('weather', w); return w;
+}
+let wxBusy = false;
+function autoWeather(force){
+  const w = S.kv.weather;
+  if (!force && w && (w.source!=='auto' ? Date.now()-w.at < 12*3600e3 : Date.now()-w.at < 20*60e3)) return;
+  if (!navigator.geolocation || wxBusy) return;
+  wxBusy = true; if (state.tab==='home' && !state.stack.length) render();
+  navigator.geolocation.getCurrentPosition(async pos => {
+    try { await fetchWeather(pos.coords.latitude, pos.coords.longitude, 'Current location', 'auto'); }
+    catch(e){ toast('Weather unavailable — set it manually.'); }
+    wxBusy = false; if (state.tab==='home' && !state.stack.length) render();
+  }, () => { wxBusy = false; if (!S.kv.weather) toast('Location off — tap the weather to set it.'); render(); }, {timeout:12000, maximumAge:15*60e3});
+}
+function ctxWeather(){
+  const w = S.kv.weather;
+  const isDayNow = (()=>{ const h=new Date().getHours(); return h>=6 && h<18; })();
+  if (!w) return { tempF:70, humidity:50, isDay:isDayNow, place:'Not set', none:true };
+  return w;
+}
+
+/* =====================================================================
+   OCR — Tesseract.js on the phone
+   ===================================================================== */
+let tessWorker = null;
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>{ s.remove(); rej(new Error('load '+src)); }; document.head.appendChild(s); }); }
+async function getWorker(onProgress){
+  if (!window.Tesseract) {
+    try { await loadScript('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js'); }
+    catch { await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'); }
+  }
+  if (!tessWorker) tessWorker = await Tesseract.createWorker('eng', 1, { logger: m => onProgress && onProgress(m) });
+  return tessWorker;
+}
+function prepCanvas(img){
+  const max = 2200; const sc = Math.min(1, max/Math.max(img.width, img.height)); const up = Math.max(img.width,img.height) < 900 ? 2 : 1;
+  const w = Math.round(img.width*sc*up), h = Math.round(img.height*sc*up);
+  const c = document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d');
+  x.drawImage(img,0,0,w,h); const d = x.getImageData(0,0,w,h); const a=d.data; let sum=0;
+  for (let i=0;i<a.length;i+=4){ const g = .299*a[i]+.587*a[i+1]+.114*a[i+2]; a[i]=a[i+1]=a[i+2]=g; sum+=g; }
+  const inv = sum/(a.length/4) < 115;  // dark-mode screenshot → invert for better OCR
+  if (inv) for (let i=0;i<a.length;i+=4){ a[i]=a[i+1]=a[i+2]=255-a[i]; }
+  x.putImageData(d,0,0); return c;
+}
+function fileToImage(file){ return new Promise((res,rej)=>{ const u=URL.createObjectURL(file); const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=u; }); }
+function imageToDataURL(img, max=1400, q=.85){ const sc=Math.min(1,max/Math.max(img.width,img.height)); const c=document.createElement('canvas'); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc); c.getContext('2d').drawImage(img,0,0,c.width,c.height); return c.toDataURL('image/jpeg',q); }
+function lev(a,b){ if (Math.abs(a.length-b.length)>2) return 9; const m=[]; for(let i=0;i<=a.length;i++){ m[i]=[i]; } for(let j=1;j<=b.length;j++) m[0][j]=j; for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++) m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return m[a.length][b.length]; }
+const NOTE_KEYS_BY_LEN = {1:[],2:[],3:[],4:[]}; for (const k of NOTES.keys()) { const n=k.split(' ').length; (NOTE_KEYS_BY_LEN[n]||NOTE_KEYS_BY_LEN[4]).push(k); }
+const STOPWORDS = new Set(['notes','note','top','heart','middle','base','and','the','with','of','de','for','men','women']);
+function findNotes(text){
+  const toks = norm(text).split(' ').filter(Boolean); const used = new Array(toks.length).fill(false); const found=[];
+  for (let len=4; len>=1; len--) for (let i=0;i+len<=toks.length;i++) {
+    if (used.slice(i,i+len).some(Boolean)) continue;
+    const ph = toks.slice(i,i+len).join(' ');
+    let e = NOTES.get(ph) || NOTES.get(ph.replace(/s$/,''));
+    if (!e && ph.length>=6 && !STOPWORDS.has(ph)) { const lim = ph.length>=9?2:1; for (const k of (NOTE_KEYS_BY_LEN[len]||[])) { if (Math.abs(k.length-ph.length)<=lim && lev(k,ph)<=lim) { e = NOTES.get(k); break; } } }
+    if (e) { found.push({i, name:e.name, fam:e.fam}); for (let j=i;j<i+len;j++) used[j]=true; }
+  }
+  const seen = new Set(); return found.sort((a,b)=>a.i-b.i).filter(f=>!seen.has(f.name) && seen.add(f.name));
+}
+function parseOCR(shots){
+  const full = shots.map(s=>s.text||'').join('\n');
+  const n = norm(full);
+  const out = { name:'', brand:'', conc:'', top:[], heart:[], base:[] };
+  // concentration
+  if (/\bextrait\b/.test(n)) out.conc='Extrait';
+  else if (/eau de parfum|\bedp\b/.test(n)) out.conc='EDP';
+  else if (/eau de toilette|\bedt\b/.test(n)) out.conc='EDT';
+  else if (/eau de cologne|\bedc\b|\bcologne\b/.test(n)) out.conc='EDC';
+  else if (/\b(le |pure |)parfum\b(?! s)/.test(n.replace(/parfums/g,''))) out.conc='Parfum';
+  // brand: most frequent, then earliest
+  let best=null; for (const {b,k} of BRANDS_N) { const re=new RegExp('\\b'+k.replace(/ /g,' ?')+'\\b','g'); const m=n.match(re); if (m) { const idx=n.search(re); const sc=m.length*10 - idx/1000 + k.length/50; if (!best||sc>best.sc) best={b,k,sc}; } }
+  if (best) out.brand = best.b.replace(/^YSL$/,'Yves Saint Laurent').replace(/^Dior$/,'Christian Dior').replace(/^Hermes$/,'Hermès');
+  // notes by section
+  const H = [['top',/\b(top|head|opening)\s*notes?\b/gi],['heart',/\b(heart|middle|mid)\s*notes?\b/gi],['base',/\b(base|dry\s*down|drydown|bottom)\s*notes?\b/gi]];
+  const marks=[]; for (const [layer,re] of H) { let m; while((m=re.exec(full))) marks.push({layer, i:m.index, end:m.index+m[0].length}); }
+  marks.sort((a,b)=>a.i-b.i);
+  if (marks.length) {
+    marks.forEach((m,k)=>{ let seg = full.slice(m.end, k+1<marks.length ? marks[k+1].i : m.end+320);
+      const stop = seg.search(/\b(perfume rating|rating|reviews?|longevity|sillage|vote|people who|similar|description|add to|main accords|perfumer)\b/i); if (stop>0) seg = seg.slice(0,stop);
+      for (const f of findNotes(seg)) if (!out[m.layer].includes(f.name)) out[m.layer].push(f.name);
+    });
+  } else {
+    for (const f of findNotes(full)) out[FAM[f.fam].layer].push(f.name);
+  }
+  // name
+  const lines = shots.flatMap(s=>(s.lines||[]).map(l=>({text:l.text.trim(), hgt:(l.bbox? l.bbox.y1-l.bbox.y0 : 10)/(s.h||1000)*1000, conf:l.confidence||70}))).filter(l=>l.text && l.conf>45);
+  const concRe = /\b(eau de parfum|eau de toilette|eau de cologne|extrait de parfum|extrait|parfum|edp|edt|edc|intense|for women and men|for women|for men|unisex)\b/gi;
+  const clean = s => s.replace(concRe,' ').replace(/[^\p{L}\p{N}'&.\- ]/gu,' ').replace(/\s+/g,' ').trim();
+  const forLine = lines.find(l=>/\bfor (wo)?men\b/i.test(l.text));
+  let name = '';
+  if (forLine) {
+    let t = forLine.text.replace(/\bfor (women and men|women|men)\b.*$/i,'').trim();
+    if (best && norm(t)===best.k) { const i = lines.indexOf(forLine); t = i>0 ? lines[i-1].text : ''; }
+    else if (best) { const m = t.match(new RegExp('(.*)\\s'+escapeRe(best.b)+'\\s*$','i')); if (m) t=m[1]; }
+    name = clean(t);
+    if (best && norm(name)===best.k) name = '';
+  }
+  if (!name) {
+    const cands = lines.filter(l=>{ const t=clean(l.text); if (t.length<2 || t.length>40) return false; const nn=norm(t); if (best && nn===best.k) return false; if (/notes?\b|accords?|rating|reviews?|ml\b|\$|add to|buy|shop|\d{2,}/i.test(l.text)) return false; if (t.split(' ').length>6) return false; if (findNotes(t).length>=2) return false; return /[a-z]/i.test(t); });
+    cands.sort((a,b)=>b.hgt-a.hgt);
+    if (cands[0]) { let t = clean(cands[0].text); if (best && norm(t).endsWith(' '+best.k) && norm(t)!==best.k && !/\bde\b/i.test(t.slice(-best.b.length-4))) t = t.slice(0, t.length-best.b.length).trim(); name = t; }
+  }
+  if (name && name === name.toUpperCase() && name.length>3) name = titleCase(name.toLowerCase());
+  out.name = name;
+  return out;
+}
+const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+
+/* =====================================================================
+   APP STATE + ROUTER
+   ===================================================================== */
+const state = {
+  tab:'home', stack:[],
+  ctx: { occasion:'daily', setting:'both', loud:1 },
+  filters: { season:'', time:'', strength:'', group:'', sort:'recent' },
+  results: null, add: null,
+};
+function push(view, params={}){ state.stack.push({view, params}); render(); window.scrollTo(0,0); }
+function pop(){ state.stack.pop(); render(); window.scrollTo(0,0); }
+function render(){
+  const top = state.stack[state.stack.length-1];
+  const v = top ? top.view : state.tab;
+  const html = (VIEWS[v]||VIEWS.home)(top ? top.params : {});
+  $('#app').innerHTML = html;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===state.tab));
+  const after = AFTER[v]; after && after(top ? top.params : {});
+}
+const VIEWS = {}, AFTER = {}, ACT = {};
+
+/* ---------------- HOME ---------------- */
+VIEWS.home = () => {
+  const w = ctxWeather(); const c = state.ctx;
+  const has = owned().length;
+  const loudPct = c.loud*50;
+  return `
+  <div class="hero">${LOGO}<h1 class="title">My Signature Scent</h1><p class="subtitle">Find the perfect fragrance for your moment.</p></div>
+  <div class="quick">
+    <button data-act="now">${I.spark}Pick for me now</button>
+    <button data-act="surprise">${I.dice}Surprise me</button>
+    <button data-act="forgotten">${I.clock}Forgotten bottles</button>
+  </div>
+  ${has ? '' : `<div class="card center mb"><p class="serif" style="font-size:20px;margin:4px 0 6px;color:var(--gold)">Start your collection</p><p class="muted small" style="margin:0 0 12px">Add a perfume from screenshots — no typing needed.</p><button class="btn-gold" data-act="add" data-owned="1">${I.plus} Add perfume</button></div>`}
+  <div class="card">
+    <h2 class="sec" style="font-size:26px;margin-top:0">Tell us about your moment</h2>
+    <div class="label">${I.cloud} Weather <span class="muted small" style="margin-left:auto">${wxBusy?'Updating…':''}</span></div>
+    <button class="wx" data-act="weather">
+      <span style="color:var(--gold)">${w.isDay?I.sun:I.moon}</span>
+      <span><span class="t">${w.none?'—':Math.round(w.tempF)+'°F'}</span>
+      <div class="d">${w.none?'Tap to set weather':`${w.humidity}% humidity · ${w.isDay?'Day':'Night'}${w.code!=null?' · '+WX_DESC(w.code):''}`}<br>${esc(w.place||'')}${w.source==='manual'?' (manual)':''}</div></span>
+      <span class="chev">${I.edit}</span>
+    </button>
+    <div class="label">${I.cal} Occasion</div>
+    <div class="grid3">${OCCS.map(o=>`<button class="chip ${c.occasion===o?'on':''}" data-act="occ" data-v="${o}">${OCC_LABEL[o]}</button>`).join('')}</div>
+    <div class="label">${I.door} Setting</div>
+    <div class="seg">${['indoors','outdoors','both'].map(s=>`<button class="${c.setting===s?'on':''}" data-act="setting" data-v="${s}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}</div>
+    <div class="label">${I.sound} How loud? <span class="muted small">(projection)</span></div>
+    <div class="slider"><input type="range" id="loud" min="0" max="100" step="1" value="${loudPct}" style="--p:${loudPct}%" aria-label="How loud"></div>
+    <div class="ticks" id="ticks">${LOUD_LABEL.map((l,i)=>`<span class="${Math.round(c.loud)===i?'on':''}">${l}${i===0?'<br><span class="tiny muted">close to skin</span>':''}</span>`).join('')}</div>
+    <button class="btn-gold mt2" data-act="find">Find My Scents ${I.right}</button>
+  </div>
+  <div class="row mt" style="justify-content:center"><button class="btn-line sm" data-act="add" data-owned="1">${I.plus} Add perfume</button></div>`;
+};
+AFTER.home = () => {
+  const r = $('#loud'); if (!r) return;
+  r.oninput = () => { state.ctx.loud = r.value/50; r.style.setProperty('--p', r.value+'%'); document.querySelectorAll('#ticks > span').forEach((s,i)=>s.classList.toggle('on', Math.round(state.ctx.loud)===i)); };
+  r.onchange = () => setKV('ctx', state.ctx);
+};
+ACT.occ = el => { state.ctx.occasion = el.dataset.v; setKV('ctx', state.ctx); document.querySelectorAll('[data-act=occ]').forEach(b=>b.classList.toggle('on', b===el)); };
+ACT.setting = el => { state.ctx.setting = el.dataset.v; setKV('ctx', state.ctx); document.querySelectorAll('[data-act=setting]').forEach(b=>b.classList.toggle('on', b===el)); };
+function fullCtx(over={}){ const w = ctxWeather(); return { ...state.ctx, tempF:w.tempF, humidity:w.humidity, isDay:w.isDay, ...over }; }
+function needCollection(){ if (owned().length) return false; toast('Add a perfume first.'); return true; }
+ACT.find = () => { if (needCollection()) return; const ctx = fullCtx(); const ranked = rankFor(ctx); push('results', { mode:'pick', ctx, ranked: ranked.slice(0,3), combos: layerCombos(ranked, ctx) }); };
+ACT.now = () => { if (needCollection()) return; const ctx = fullCtx({occasion:null, setting:'both', loud:1}); const ranked = rankFor(ctx); push('results', { mode:'now', ctx, ranked: ranked.slice(0,3), combos: layerCombos(ranked, ctx) }); };
+ACT.surprise = () => {
+  if (needCollection()) return;
+  const ctx = fullCtx({occasion:null, setting:'both', loud:1});
+  const ranked = rankFor(ctx);
+  const counts = {}; S.wears.filter(w=>daysBetween(w.date,new Date())<=60).forEach(w=>w.perfumeIds.forEach(id=>counts[id]=(counts[id]||0)+1));
+  const favs = owned().length>4 ? Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,3) : [];
+  const best = ranked[0]?.score||0;
+  let pool = ranked.filter(r=>!favs.includes(r.p.id) && (r.lwd==null || r.lwd>3) && r.score>=Math.max(.45, best*.78));
+  if (state.lastSurprise && pool.length>1) pool = pool.filter(r=>r.p.id!==state.lastSurprise);
+  if (!pool.length) pool = ranked.filter(r=>r.lwd==null||r.lwd>0).slice(0,3);
+  if (!pool.length) pool = ranked;
+  const tot = pool.reduce((a,r)=>a+r.score*r.score,0); let x = Math.random()*tot; let pick = pool[0];
+  for (const r of pool) { x -= r.score*r.score; if (x<=0) { pick=r; break; } }
+  state.lastSurprise = pick.p.id;
+  const params = { mode:'surprise', ctx, ranked:[pick], combos:[] };
+  const top = state.stack[state.stack.length-1]; if (top && top.view==='results' && top.params.mode==='surprise') { top.params = params; render(); } else push('results', params);
+};
+ACT.forgotten = () => {
+  if (needCollection()) return;
+  const ctx = fullCtx({occasion:null, setting:'both', loud:1});
+  const ranked = rankFor(ctx).filter(r => r.lwd==null || r.lwd>=30).filter(r=>r.weatherFit>=.5).sort((a,b)=>(b.weatherFit+b.timeFit*.5)-(a.weatherFit+a.timeFit*.5));
+  push('results', { mode:'forgotten', ctx, ranked, combos:[] });
+};
+
+/* ---------------- RESULTS ---------------- */
+VIEWS.results = ({mode, ctx, ranked, combos}) => {
+  const titles = {pick:'Your Top Picks', now:'Right Now', surprise:'Surprise!', forgotten:'Forgotten Bottles'};
+  const t = Math.round(ctx.tempF);
+  const sub = [ctx.occasion?'For '+(ctx.occasion==='nightout'?'a Night Out':ctx.occasion==='casual'?'Gym/Casual':(['wedding','date'].includes(ctx.occasion)?'a ':'')+OCC_LABEL[ctx.occasion]):(ctx.isDay?'Daytime':'Tonight'), `${t}°F${ctx.humidity>=65?' humid':ctx.humidity<35?' dry':''}`, mode==='pick'?LOUD_LABEL[Math.round(ctx.loud)]:null, mode==='pick'&&ctx.setting!=='both'?ctx.setting[0].toUpperCase()+ctx.setting.slice(1):null].filter(Boolean);
+  const today = dayKey(new Date());
+  const cards = ranked.map((r,i)=>{
+    const sp = sprays(r.strength, r.p.conc, ctx);
+    const worn = S.wears.some(w=>dayKey(w.date)===today && w.perfumeIds.includes(r.p.id));
+    const tags = (r.pr.tags.seasons.length===4?['Year-round']:r.pr.tags.seasons.map(s=>s[0].toUpperCase()+s.slice(1))).slice(0,2).concat([r.pr.tags.strength[0].toUpperCase()+r.pr.tags.strength.slice(1)]);
+    const extra = mode==='forgotten' ? `<div class="flag">${I.clock} ${r.lwd==null?'Never worn yet':`Last worn ${r.lwd} days ago`}</div>` : (r.flag?`<div class="flag">${I.info} ${esc(r.flag)}</div>`:'');
+    return `<div class="pick ${i===0&&mode!=='forgotten'?'first':''}">
+      ${mode==='forgotten'||mode==='surprise'?'':`<div class="rib">#${i+1}</div>`}
+      <div class="thumb"><button class="ph" data-act="detail" data-id="${r.p.id}">${photoHTML(r.p)}</button><div class="match"><b>${clamp(Math.round(r.score*100),1,99)}%</b><br>match</div></div>
+      <div class="grow">
+        <button data-act="detail" data-id="${r.p.id}" style="text-align:left"><h3 class="pname">${esc(r.p.name)}</h3></button>
+        <div class="pbrand">${esc(r.p.brand)}${r.p.conc?' · '+CONC_LABEL[r.p.conc]:''}</div>
+        <div class="chips" style="gap:6px">${tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+        <p class="why">${esc(reasons(r, ctx))}</p>
+        ${extra}
+        <div class="spray"><div class="h">${I.mist} Spray tip</div><p>${esc(sp.text)}</p>${sp.tip?`<div class="tip">${esc(sp.tip)}</div>`:''}</div>
+        <button class="btn-line sm full wore" data-act="wore" data-ids="${r.p.id}" data-sprays="${sp.n}" ${worn?'disabled style="opacity:.7"':''}>${worn?I.check+' Worn today':I.check+' I wore this'}</button>
+      </div></div>`;
+  }).join('');
+  const lay = combos && combos.length ? `<h3>${I.layers.replace('class="i"','class="i" style="vertical-align:-4px;margin-right:6px"')}Layering ideas</h3>` + combos.map(c=>`
+    <div class="layer"><div class="bottles">${c.items.map((r,i)=>`${i?'<span class="plus">+</span>':''}<div class="ph">${photoHTML(r.p)}</div>`).join('')}</div>
+    <div class="serif" style="font-size:19px;font-weight:700">${c.items.map(r=>esc(r.p.name)).join(' + ')}</div>
+    <p class="why" style="margin-top:4px">${esc(c.why)}</p>
+    <ol>${c.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <button class="btn-line sm full mt" data-act="wore" data-ids="${c.items.map(r=>r.p.id).join(',')}" data-sprays="${c.total}">${I.check} I wore this combo</button></div>`).join('') : '';
+  const empty = !ranked.length ? `<div class="empty">${I.clock}<p>${mode==='forgotten'?'Nothing forgotten that suits today — every fitting bottle was worn in the last 30 days.':'No matches yet.'}</p></div>` : '';
+  return `<div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${I.back}</button><h1>My Signature Scent</h1><span style="width:44px"></span></div>
+    <h2 class="sec" style="font-size:32px;margin-top:0">${titles[mode]}</h2>
+    <p class="lead">${sub.map(esc).join(' · ')}</p>
+    ${empty}${cards}${lay}
+    <div class="row mt2" style="gap:10px">
+      ${mode==='surprise'?`<button class="btn-line full" data-act="surprise">${I.dice} Shuffle again</button>`:`<button class="btn-line full" data-act="sharePicks">${I.share} Share</button>`}
+    </div>`;
+};
+ACT.back = () => pop();
+ACT.wore = async el => {
+  const ids = el.dataset.ids.split(','); const top = state.stack[state.stack.length-1]; const ctx = top?.params?.ctx || fullCtx();
+  const w = { id: uid(), perfumeIds: ids, date: new Date().toISOString(), occasion: ctx.occasion || 'daily', setting: ctx.setting, loud: ctx.loud, sprays: +el.dataset.sprays || null, weather: { tempF: ctx.tempF, humidity: ctx.humidity, isDay: ctx.isDay } };
+  await saveWear(w);
+  el.innerHTML = I.check + (ids.length>1?' Logged combo':' Worn today'); el.disabled = true; el.style.opacity=.7;
+  toast('Logged ✓ — I’ll ask how it went tomorrow.');
+};
+ACT.sharePicks = async () => {
+  const top = state.stack[state.stack.length-1]; const {ranked, ctx} = top.params;
+  const text = 'My Signature Scent picks' + (ctx.occasion?` for ${OCC_LABEL[ctx.occasion]}`:'') + ` (${Math.round(ctx.tempF)}°F):\n` + ranked.map((r,i)=>`#${i+1} ${r.p.name} — ${r.p.brand}`).join('\n');
+  try { if (navigator.share) await navigator.share({ title:'My Signature Scent', text }); else { await navigator.clipboard.writeText(text); toast('Copied to clipboard'); } } catch {}
+};
+
+/* ---------------- WEATHER SHEET ---------------- */
+ACT.weather = () => {
+  const w = ctxWeather(); const m = { tempF: w.none?72:Math.round(w.tempF), humidity: w.humidity??50, isDay: w.isDay };
+  state.wxDraft = m;
+  sheet(`<h2>Weather</h2>
+    <button class="btn-gold" data-act="wxAuto">${I.pin} Use my location</button>
+    <div class="field mt"><label>Going somewhere else? Search a city</label><div class="addnote"><input class="inp" id="city" placeholder="e.g. Dubai" autocomplete="off"><button data-act="citySearch" aria-label="Search">→</button></div><div id="cityRes"></div></div>
+    <div class="label">Or set it by hand</div>
+    <div class="stepper"><button data-act="wxStep" data-d="-1" aria-label="Colder">−</button><span class="row" style="gap:2px"><input class="inp" id="wxT" type="number" inputmode="numeric" value="${m.tempF}" style="width:96px;text-align:center;font-size:26px;font-weight:600;color:var(--gold-hi)"><b style="min-width:0;font-size:22px">°F</b></span><button data-act="wxStep" data-d="1" aria-label="Warmer">+</button></div>
+    <div class="field"><label>Humidity: <span id="wxHl">${m.humidity}%</span></label><input type="range" id="wxH" min="0" max="100" value="${m.humidity}" style="--p:${m.humidity}%"></div>
+    <div class="seg"><button class="${m.isDay?'on':''}" data-act="wxDay" data-v="1">${I.sun.replace('class="i"','class="i" style="vertical-align:-5px"')} Day</button><button class="${!m.isDay?'on':''}" data-act="wxDay" data-v="0">${I.moon.replace('class="i"','class="i" style="vertical-align:-5px"')} Night</button></div>
+    <button class="btn-line full mt2" data-act="wxSave">Use these settings</button>`);
+  const h = $('#wxH'); h.oninput = () => { m.humidity = +h.value; h.style.setProperty('--p', h.value+'%'); $('#wxHl').textContent = h.value+'%'; };
+  $('#city').onkeydown = e => { if (e.key==='Enter') ACT.citySearch(); };
+};
+ACT.wxStep = el => { const m = state.wxDraft; m.tempF = clamp((+$('#wxT').value||m.tempF) + +el.dataset.d, -20, 125); $('#wxT').value = m.tempF; };
+ACT.wxDay = el => { state.wxDraft.isDay = el.dataset.v==='1'; document.querySelectorAll('[data-act=wxDay]').forEach(b=>b.classList.toggle('on', b===el)); };
+ACT.wxSave = async () => { const m = state.wxDraft; const tv = parseFloat($('#wxT').value); if (!isNaN(tv)) m.tempF = clamp(Math.round(tv), -20, 125); await setKV('weather', { ...m, place: 'Set by hand', source:'manual', at: Date.now() }); closeSheet(); render(); };
+ACT.wxAuto = () => { closeSheet(); autoWeather(true); };
+ACT.citySearch = async () => {
+  const q = $('#city').value.trim(); if (!q) return; const box = $('#cityRes'); box.innerHTML = '<p class="muted small">Searching…</p>';
+  try { const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=en`); const j = await r.json();
+    state.cities = j.results || [];
+    box.innerHTML = state.cities.length ? state.cities.map((c,i)=>`<button class="li" style="width:100%;text-align:left" data-act="cityPick" data-i="${i}">${I.pin}<div><div class="t">${esc(c.name)}</div><div class="s">${esc([c.admin1,c.country].filter(Boolean).join(', '))}</div></div></button>`).join('') : '<p class="muted small">No places found.</p>';
+  } catch { box.innerHTML = '<p class="muted small">Offline — set it by hand below.</p>'; }
+};
+ACT.cityPick = async el => { const c = state.cities[+el.dataset.i]; try { await fetchWeather(c.latitude, c.longitude, c.name, 'city'); closeSheet(); render(); } catch { toast('Couldn’t load weather for that place.'); } };
+
+/* ---------------- SHEETS ---------------- */
+function sheet(html){ $('#sheet').innerHTML = `<div class="scrim" data-act="scrim"><div class="sheet" role="dialog"><div class="grab"></div>${html}</div></div>`; }
+function closeSheet(){ $('#sheet').innerHTML = ''; }
+ACT.scrim = (el, e) => { if (e.target === el && !state.sheetLocked) closeSheet(); };
+ACT.close = () => { state.sheetLocked = false; closeSheet(); };
+
+/* ---------------- RATING (next day) ---------------- */
+function pendingRating(){
+  const today = dayKey(new Date());
+  return S.wears.filter(w=>!w.rating && !w.skipped && dayKey(w.date)<today && daysBetween(w.date,new Date())<=4).sort((a,b)=>b.date.localeCompare(a.date))[0];
+}
+function askRating(){
+  const w = pendingRating(); if (!w) return;
+  const ps = w.perfumeIds.map(byId).filter(Boolean); if (!ps.length) return;
+  const d = daysBetween(w.date, new Date());
+  state.rate = { id:w.id, stars:0, complYes:null, compliments:0, hours:null, loud:null };
+  sheet(`<div class="row" style="justify-content:center;gap:8px">${ps.map(p=>`<div class="thumb" style="width:70px"><div class="ph" style="width:70px;height:88px">${photoHTML(p)}</div></div>`).join('')}</div>
+    <h2>How was ${esc(ps.map(p=>p.name).join(' + '))}${d===1?' yesterday':' on '+new Date(w.date).toLocaleDateString('en-US',{weekday:'long'})}?</h2>
+    <p class="center muted small" style="margin-top:-6px">${OCC_LABEL[w.occasion]||''} · ${Math.round(w.weather?.tempF??0)}°F</p>
+    <div class="label">Overall</div>
+    <div class="stars" id="stars">${[1,2,3,4,5].map(i=>`<button data-act="rStar" data-v="${i}" aria-label="${i} stars">${I.star}</button>`).join('')}</div>
+    <div class="label">Compliments?</div>
+    <div class="seg"><button data-act="rCompl" data-v="0">No</button><button data-act="rCompl" data-v="1">Yes</button></div>
+    <div id="complN" class="stepper mt hidden"><button data-act="rCn" data-d="-1">−</button><b id="cn">1</b><button data-act="rCn" data-d="1">+</button></div>
+    <div class="label">How long did it last?</div>
+    <div class="grid3" style="grid-template-columns:repeat(4,1fr)">${[[2,'< 3h'],[4.5,'3–6h'],[7.5,'6–9h'],[10,'9h+']].map(([v,l])=>`<button class="chip" data-act="rHours" data-v="${v}">${l}</button>`).join('')}</div>
+    <div class="label">How loud was it really?</div>
+    <div class="grid3">${LOUD_LABEL.map((l,i)=>`<button class="chip" data-act="rLoud" data-v="${i}">${l}</button>`).join('')}</div>
+    <button class="btn-gold mt2" data-act="rSave">Save rating</button>
+    <button class="btn-line full mt" data-act="rSkip">Skip</button>`);
+  state.sheetLocked = true;
+}
+ACT.rStar = el => { state.rate.stars = +el.dataset.v; document.querySelectorAll('#stars button').forEach((b,i)=>b.classList.toggle('on', i<state.rate.stars)); };
+ACT.rCompl = el => { const y = el.dataset.v==='1'; state.rate.complYes = y; state.rate.compliments = y ? Math.max(1,state.rate.compliments) : 0; $('#cn').textContent = state.rate.compliments||1; $('#complN').classList.toggle('hidden', !y); document.querySelectorAll('[data-act=rCompl]').forEach(b=>b.classList.toggle('on', b===el)); };
+ACT.rCn = el => { state.rate.compliments = clamp(state.rate.compliments + +el.dataset.d, 1, 30); $('#cn').textContent = state.rate.compliments; };
+ACT.rHours = el => { state.rate.hours = +el.dataset.v; document.querySelectorAll('[data-act=rHours]').forEach(b=>b.classList.toggle('on', b===el)); };
+ACT.rLoud = el => { state.rate.loud = +el.dataset.v; document.querySelectorAll('[data-act=rLoud]').forEach(b=>b.classList.toggle('on', b===el)); };
+ACT.rSave = async () => {
+  const r = state.rate; if (!r.stars) { toast('Tap the stars to rate it.'); return; }
+  const w = S.wears.find(x=>x.id===r.id); w.rating = { stars:r.stars, compliments:r.compliments, hours:r.hours, loud:r.loud, at:Date.now() };
+  await saveWear(w); state.sheetLocked=false; closeSheet(); toast('Thanks — future picks will learn from this.'); setTimeout(askRating, 400);
+};
+ACT.rSkip = async () => { const w = S.wears.find(x=>x.id===state.rate.id); w.skipped = true; await saveWear(w); state.sheetLocked=false; closeSheet(); setTimeout(askRating, 300); };
+
+/* ---------------- ADD PERFUME (screenshots → OCR → review) ---------------- */
+ACT.add = el => { state.add = { owned: el.dataset.owned==='1', shots:[], step:'pick', draft:{ name:'', brand:'', conc:'', top:[], heart:[], base:[], photo:'', price:'', date: dayKey(new Date()), wishPrice:'', wishWhere:'' } }; push('add'); };
+VIEWS.add = () => {
+  const A = state.add; if (!A) return '';
+  const head = `<div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${I.back}</button><h1>${A.editId?'Edit perfume':A.owned?'Add perfume':'Add to wishlist'}</h1><span style="width:44px"></span></div>`;
+  if (A.step==='pick') return head + `
+    <div class="card center">
+      <div style="color:var(--gold)">${I.img.replace('class="i"','class="i" style="width:46px;height:46px"')}</div>
+      <p class="serif" style="font-size:22px;color:var(--gold);margin:6px 0">Pick 1–3 screenshots</p>
+      <p class="muted small" style="margin:0 0 16px">A bottle photo, the notes list, and the description. I’ll read them right here on your phone.</p>
+      <button class="btn-gold" data-act="pickShots">${I.img} Choose screenshots</button>
+      <button class="btn-line full mt" data-act="manual">Enter details by hand</button>
+    </div>`;
+  if (A.step==='ocr') return head + `
+    <div class="card center"><div class="shots" style="justify-content:center">${A.shots.map(s=>`<div class="shot"><img src="${s.url}" alt=""></div>`).join('')}</div>
+    <p class="serif" style="font-size:21px;color:var(--gold);margin:12px 0 0" id="ocrMsg">Reading screenshots…</p>
+    <div class="progress"><i id="ocrBar"></i></div><p class="muted tiny" id="ocrSub">First time takes a little longer while the reader downloads.</p></div>`;
+  const d = A.draft; const pr = profile({...d, id:null});
+  return head + `
+    <p class="center muted small" style="margin-top:-4px">${A.shots.length?'Here’s what I found. Fix anything, then save.':'Fill in the details.'}</p>
+    <div class="card">
+      <div class="row" style="align-items:flex-start;gap:14px">
+        <div class="thumb"><div class="ph" style="height:132px">${d.photo?`<img src="${d.photo}" alt="">`:PH}</div></div>
+        <div class="grow">
+          <div class="label" style="margin-top:0">Thumbnail</div>
+          ${A.shots.length?`<p class="tiny muted" style="margin:0 0 8px">Tap a screenshot to use it, then adjust.</p><div class="shots">${A.shots.map((s,i)=>`<button class="shot ${A.photoIdx===i?'sel':''}" style="width:56px;height:80px" data-act="useShot" data-i="${i}"><img src="${s.url}" alt=""></button>`).join('')}</div>`:''}
+          <div class="row wrap" style="gap:6px;margin-top:6px">${A.photoSrc?`<button class="btn-line sm" data-act="crop">${I.edit} Adjust</button>`:''}<button class="btn-line sm" data-act="photoOnly">${I.img} Photo</button></div>
+        </div>
+      </div>
+      <div class="field"><label>Name</label><input class="inp" data-bind="name" value="${esc(d.name)}" placeholder="e.g. Bleu de Chanel"></div>
+      <div class="field"><label>Brand</label><input class="inp" data-bind="brand" value="${esc(d.brand)}" placeholder="e.g. Chanel" list="brandList"></div>
+      <datalist id="brandList">${[...new Set(BRANDS)].map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
+      <div class="field"><label>Concentration</label><div class="seg">${CONCS.map(c=>`<button class="${d.conc===c?'on':''}" data-act="conc" data-v="${c}" style="font-size:13.5px">${c}</button>`).join('')}</div></div>
+    </div>
+    <div class="card" id="notesBox">${notesEditor()}</div>
+    <datalist id="noteList">${[...NOTES.values()].map(n=>`<option value="${esc(n.name)}">`).join('')}</datalist>
+    <div class="card" id="preview">${previewHTML(pr)}</div>
+    <div class="card">
+      ${A.owned ? `<div class="label" style="margin-top:0">Purchase <span class="muted small">(optional)</span></div>
+        <div class="two"><div class="field"><label>Price paid ($)</label><input class="inp" data-bind="price" inputmode="decimal" value="${esc(d.price)}" placeholder="0"></div>
+        <div class="field"><label>Date</label><input class="inp" type="date" data-bind="date" value="${esc(d.date)}"></div></div>`
+      : `<div class="label" style="margin-top:0">Wishlist</div>
+        <div class="field"><label>Price ($)</label><input class="inp" data-bind="wishPrice" inputmode="decimal" value="${esc(d.wishPrice)}" placeholder="0"></div>
+        <div class="field"><label>Where to buy (store or link)</label><input class="inp" data-bind="wishWhere" value="${esc(d.wishWhere)}" placeholder="Sephora, website…"></div>`}
+    </div>
+    ${A.rawText?`<details class="mt"><summary>Text read from screenshots</summary><pre class="tiny muted" style="white-space:pre-wrap">${esc(A.rawText)}</pre></details>`:''}
+    <button class="btn-gold mt" data-act="saveDraft">${I.check} Save ${A.owned?'to collection':'to wishlist'}</button>
+    ${A.editId?`<button class="btn-line full mt btn-danger" data-act="delPerfume" data-id="${A.editId}">Delete perfume</button>`:''}`;
+};
+function notesEditor(){
+  const d = state.add.draft;
+  return ['top','heart','base'].map(l=>`<div class="label" ${l==='top'?'style="margin-top:0"':''}>${{top:'Top notes',heart:'Heart notes',base:'Base notes'}[l]}</div>
+    <div class="notechips">${d[l].map((n,i)=>`<span class="notechip ${lookupNote(n)?'':'unk'}">${esc(n)}<button data-act="rmNote" data-l="${l}" data-i="${i}" aria-label="Remove">${I.x.replace('class="i"','class="i" style="width:16px;height:16px"')}</button></span>`).join('') || '<span class="muted small">None yet</span>'}</div>
+    <div class="addnote"><input class="inp" data-note="${l}" placeholder="Add a note" list="noteList" autocomplete="off" enterkeyhint="done"><button data-act="addNote" data-l="${l}" aria-label="Add">+</button></div>`).join('') + `<p class="tiny muted" style="margin:10px 0 0">Dashed notes aren’t in my dictionary (${NOTE_COUNT} notes) — they’re kept but don’t affect tags.</p>`;
+}
+function previewHTML(pr){
+  return `<div class="label" style="margin-top:0">${I.spark} Profile</div>
+  <p class="why" style="margin:0 0 10px;font-size:15px;color:var(--gold-hi)">${esc(pr.why)}</p>
+  ${tagRows(pr, false)}<p class="tiny muted" style="margin:8px 0 0">You can override any tag after saving — tap it on the perfume’s page.</p>`;
+}
+function tagRows(pr, editable){
+  const T = pr.tags; const ov = editable ? (editable.ov||{}) : {};
+  const mk = (cat, v, on, label) => editable ? `<button class="tag btn ${on?'on':'off'}" data-act="ovTag" data-cat="${cat}" data-v="${v}">${ov[cat]?'<span class="dot"></span>':''}${label}</button>` : (on?`<span class="tag">${label}</span>`:'');
+  return `<div class="filters"><div class="lbl">Seasons</div><div class="chips" style="gap:6px">${SEASONS.map(s=>mk('seasons',s,T.seasons.includes(s),s[0].toUpperCase()+s.slice(1))).join('')}</div>
+  <div class="lbl">Day / night</div><div class="chips" style="gap:6px">${TIMES.map(s=>mk('time',s,T.time.includes(s),s==='day'?'Day':'Night')).join('')}</div>
+  <div class="lbl">Occasions</div><div class="chips" style="gap:6px">${OCCS.map(s=>mk('occ',s,T.occ.includes(s),OCC_LABEL[s])).join('')}</div>
+  <div class="lbl">Strength</div><div class="chips" style="gap:6px">${STRENGTHS.map(s=>mk('strength',s,T.strength===s,s[0].toUpperCase()+s.slice(1))).join('')}</div></div>`;
+}
+AFTER.add = () => {
+  document.querySelectorAll('[data-bind]').forEach(inp => inp.oninput = () => { state.add.draft[inp.dataset.bind] = inp.value; });
+  document.querySelectorAll('[data-note]').forEach(inp => inp.onkeydown = e => { if (e.key==='Enter') { e.preventDefault(); addNotes(inp.dataset.note, inp.value); } });
+  document.querySelectorAll('[data-note]').forEach(inp => inp.onchange = () => { if (lookupNote(inp.value)) addNotes(inp.dataset.note, inp.value); });
+};
+function addNotes(layer, val){
+  const d = state.add.draft;
+  val.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean).forEach(v=>{ const e = lookupNote(v); const name = e? e.name : titleCase(v.toLowerCase()); if (!d[layer].includes(name)) d[layer].push(name); });
+  refreshNotes(layer);
+}
+function refreshNotes(focus){
+  $('#notesBox').innerHTML = notesEditor(); $('#preview').innerHTML = previewHTML(profile({...state.add.draft, id:null})); AFTER.add();
+  if (focus) { const i = document.querySelector(`[data-note="${focus}"]`); i && i.focus({preventScroll:true}); }
+}
+ACT.addNote = el => { const inp = document.querySelector(`[data-note="${el.dataset.l}"]`); addNotes(el.dataset.l, inp.value); };
+ACT.rmNote = el => { state.add.draft[el.dataset.l].splice(+el.dataset.i,1); refreshNotes(); };
+ACT.conc = el => { state.add.draft.conc = state.add.draft.conc===el.dataset.v ? '' : el.dataset.v; document.querySelectorAll('[data-act=conc]').forEach(b=>b.classList.toggle('on', b.dataset.v===state.add.draft.conc)); $('#preview').innerHTML = previewHTML(profile({...state.add.draft, id:null})); };
+ACT.manual = () => { state.add.step='review'; render(); };
+ACT.pickShots = () => { const f = $('#filePick'); f.value=''; f.multiple = true; f.dataset.mode='shots'; f.click(); };
+ACT.photoOnly = () => { const f = $('#filePick'); f.value=''; f.multiple = false; f.dataset.mode='photo'; f.click(); };
+$('#filePick').onchange = async e => {
+  const files = [...e.target.files].slice(0,3); if (!files.length) return;
+  const A = state.add;
+  if (e.target.dataset.mode==='photo') { const im = await fileToImage(files[0]); A.photoSrc = imageToDataURL(im); A.photoIdx = null; A.draft.photo = await autoCrop(A.photoSrc); render(); return; }
+  A.shots = []; for (const f of files) { const im = await fileToImage(f); A.shots.push({ img: im, url: imageToDataURL(im, 1400), w: im.width, h: im.height }); }
+  A.step = 'ocr'; render(); runOCR();
+};
+async function runOCR(){
+  const A = state.add; const n = A.shots.length; let cur = 0;
+  const set = (p, msg) => { const b=$('#ocrBar'); if (b) b.style.width = Math.round(p*100)+'%'; if (msg && $('#ocrMsg')) $('#ocrMsg').textContent = msg; };
+  try {
+    const worker = await getWorker(m => { if (m.status==='recognizing text') set((cur + m.progress)/n, `Reading screenshot ${cur+1} of ${n}…`); else if (/loading|initializ/.test(m.status)) { set(.03, 'Getting the reader ready…'); const s=$('#ocrSub'); s && (s.textContent = m.status + (m.progress?` ${Math.round(m.progress*100)}%`:'')); } });
+    for (cur=0; cur<n; cur++) {
+      const s = A.shots[cur]; set(cur/n, `Reading screenshot ${cur+1} of ${n}…`);
+      const { data } = await worker.recognize(prepCanvas(s.img));
+      s.text = data.text; s.lines = (data.lines||[]).map(l=>({text:l.text, bbox:l.bbox, confidence:l.confidence})); s.words = (data.words||[]).filter(w=>w.confidence>60).length;
+    }
+    set(1, 'Done');
+    const parsed = parseOCR(A.shots.map(s=>({text:s.text, lines:s.lines, h:s.h})));
+    Object.assign(A.draft, { name: parsed.name || A.draft.name, brand: parsed.brand || A.draft.brand, conc: parsed.conc || A.draft.conc, top: parsed.top, heart: parsed.heart, base: parsed.base });
+    A.rawText = A.shots.map((s,i)=>`— Screenshot ${i+1} —\n${(s.text||'').trim()}`).join('\n\n');
+  } catch(err) {
+    console.error(err); toast('Couldn’t read the text (are you online for the first scan?). You can fill it in.', 4200);
+  }
+  // bottle photo = screenshot with the least text
+  const idx = A.shots.map((s,i)=>[s.words??0,i]).sort((a,b)=>a[0]-b[0])[0][1];
+  A.photoIdx = idx; A.photoSrc = A.shots[idx].url; A.draft.photo = await autoCrop(A.photoSrc);
+  A.step = 'review'; render();
+}
+ACT.useShot = async el => { const A = state.add; A.photoIdx = +el.dataset.i; A.photoSrc = A.shots[A.photoIdx].url; A.draft.photo = await autoCrop(A.photoSrc); render(); };
+function loadImg(src){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=src; }); }
+async function autoCrop(src){ const im = await loadImg(src); const s = Math.min(im.width, im.height); return cropTo(im, (im.width-s)/2, (im.height-s)/2, s); }
+function cropTo(im, sx, sy, s){ const c=document.createElement('canvas'); c.width=c.height=600; const x=c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,600,600); x.drawImage(im, sx, sy, s, s, 0, 0, 600, 600); return c.toDataURL('image/jpeg', .85); }
+ACT.crop = async () => {
+  const A = state.add; const im = await loadImg(A.photoSrc); const F = 260;
+  const base = F/Math.min(im.width, im.height); const st = { z:1, x:(F-im.width*base)/2, y:(F-im.height*base)/2 };
+  sheet(`<h2>Adjust thumbnail</h2><p class="center muted small" style="margin-top:-6px">Drag to move · slider to zoom</p>
+    <div class="crop" id="cropBox"><img id="cropImg" src="${A.photoSrc}" alt=""></div>
+    <div class="slider" style="padding:0 20px"><input type="range" id="cropZ" min="100" max="500" value="100" style="--p:0%"></div>
+    <button class="btn-gold mt" data-act="cropDone">Done</button>`);
+  const img = $('#cropImg'), box = $('#cropBox');
+  const apply = () => { const s = base*st.z; st.x = clamp(st.x, F-im.width*s, 0); st.y = clamp(st.y, F-im.height*s, 0); img.style.width = im.width*s+'px'; img.style.transform = `translate(${st.x}px,${st.y}px)`; };
+  apply();
+  let drag=null; box.onpointerdown = e => { drag={x:e.clientX,y:e.clientY,sx:st.x,sy:st.y}; box.setPointerCapture(e.pointerId); };
+  box.onpointermove = e => { if (!drag) return; st.x = drag.sx + e.clientX-drag.x; st.y = drag.sy + e.clientY-drag.y; apply(); };
+  box.onpointerup = box.onpointercancel = () => drag=null;
+  const z = $('#cropZ'); z.oninput = () => { const old = base*st.z; const nz = z.value/100; const cx = (F/2 - st.x)/old, cy = (F/2 - st.y)/old; st.z = nz; const s = base*nz; st.x = F/2 - cx*s; st.y = F/2 - cy*s; z.style.setProperty('--p', ((z.value-100)/4)+'%'); apply(); };
+  state.cropState = { im, st, base, F };
+};
+ACT.cropDone = () => { const { im, st, base, F } = state.cropState; const s = base*st.z; state.add.draft.photo = cropTo(im, -st.x/s, -st.y/s, F/s); closeSheet(); render(); };
+ACT.saveDraft = async () => {
+  const A = state.add; const d = A.draft;
+  if (!d.name.trim()) { toast('Add a name first.'); const i=document.querySelector('[data-bind=name]'); i&&i.focus(); return; }
+  const ex = A.editId ? byId(A.editId) : null;
+  const p = Object.assign(ex || { id: uid(), created: Date.now(), ov:{} }, {
+    name: d.name.trim(), brand: d.brand.trim(), conc: d.conc, top: d.top, heart: d.heart, base: d.base, photo: d.photo,
+    owned: A.owned, price: parseFloat(d.price)||null, purchaseDate: d.date || null, wishPrice: parseFloat(d.wishPrice)||null, wishWhere: d.wishWhere.trim(),
+  });
+  if (A.rawText) p.ocrText = A.rawText;
+  await savePerfume(p);
+  state.add = null; state.stack = state.stack.filter(s=>s.view!=='add');
+  toast(ex ? 'Saved ✓' : A.owned ? 'Added to your collection ✓' : 'Added to your wishlist ✓');
+  push('detail', { id: p.id });
+};
+
+/* ---------------- DETAIL ---------------- */
+VIEWS.detail = ({id}) => {
+  const p = byId(id); if (!p) return `<div class="topbar"><button class="iconbtn" data-act="back">${I.back}</button><h1>Not found</h1><span style="width:44px"></span></div>`;
+  const pr = profile(p); const ws = wearsOf(id); const rated = ws.filter(w=>w.rating);
+  const avg = rated.length ? (rated.reduce((a,w)=>a+w.rating.stars,0)/rated.length).toFixed(1) : '—';
+  const compl = rated.reduce((a,w)=>a+(w.rating.compliments||0),0);
+  const hrs = rated.filter(w=>w.rating.hours).map(w=>w.rating.hours); const hr = hrs.length ? Math.round(hrs.reduce((a,b)=>a+b,0)/hrs.length)+'h' : '—';
+  const hasOv = p.ov && Object.keys(p.ov).length;
+  return `<div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${I.back}</button><h1>${p.owned?'My Collection':'Wishlist'}</h1><button class="iconbtn" data-act="edit" data-id="${id}" aria-label="Edit">${I.edit}</button></div>
+  <div class="row" style="gap:16px;align-items:flex-start">
+    <div class="thumb" style="width:132px"><div class="ph" style="width:132px;height:160px">${photoHTML(p)}</div></div>
+    <div class="grow"><h2 class="pname" style="font-size:28px">${esc(p.name)}</h2><div class="pbrand">${esc(p.brand)}</div>
+      <div class="chips" style="gap:6px">${p.conc?`<span class="tag">${CONC_LABEL[p.conc]}</span>`:''}<span class="tag">${pr.tags.strength[0].toUpperCase()+pr.tags.strength.slice(1)}</span>${pr.domGroup?`<span class="tag">${pr.domGroup}</span>`:''}</div>
+      ${p.owned ? `<button class="btn-line sm full mt" data-act="woreToday" data-id="${id}">${I.check} I wore this today</button>` : `<button class="btn-gold mt" style="min-height:48px;font-size:16px" data-act="bought" data-id="${id}">I bought it</button>`}
+    </div>
+  </div>
+  <p class="why" style="font-size:16px;color:var(--gold-hi);margin-top:14px">${esc(pr.why)}</p>
+  ${!p.owned ? wishInsights(p) : ''}
+  ${!p.owned && (p.wishPrice||p.wishWhere) ? `<div class="card mt"><div class="row between"><span class="muted">Price</span><b>${p.wishPrice?money(p.wishPrice):'—'}</b></div>${p.wishWhere?`<div class="row between mt"><span class="muted">Where</span><span>${/^https?:/.test(p.wishWhere)?`<a href="${esc(p.wishWhere)}" target="_blank" rel="noopener">Open link</a>`:esc(p.wishWhere)}</span></div>`:''}</div>`:''}
+  ${p.owned ? `<div class="stats mt"><div class="stat"><b>${ws.length}</b><span>times worn</span></div><div class="stat"><b>${avg}</b><span>avg ★</span></div><div class="stat"><b>${compl}</b><span>compliments</span></div></div>
+  <div class="stats mt" style="grid-template-columns:repeat(2,1fr)"><div class="stat"><b>${hr}</b><span>avg longevity</span></div><div class="stat"><b>${ws[0]?daysBetween(ws[0].date,new Date())+'d':'—'}</b><span>since last worn</span></div></div>` : ''}
+  <h3>Tags <span class="muted small" style="font-family:var(--sans);font-weight:400">— tap to override${hasOv?' · <button data-act="ovReset" data-id="'+id+'" style="color:var(--gold);text-decoration:underline">reset to auto</button>':''}</span></h3>
+  <div class="card">${tagRows(pr, p)}<p class="tiny muted" style="margin:10px 0 0">${hasOv?'<span class="dot" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold-hi);margin-right:4px"></span>= your override (always wins). ':''}Auto tags come from the notes and concentration.</p></div>
+  <h3>Notes</h3>
+  <div class="card pyr">${['top','heart','base'].map(l=>`<div class="k">${l}</div><div>${esc((p[l]||[]).join(', ')||'—')}</div>`).join('')}</div>
+  ${p.owned && (p.price || p.purchaseDate) ? `<div class="card mt"><div class="row between"><span class="muted">Paid</span><b>${p.price?money(p.price):'—'}</b></div><div class="row between mt"><span class="muted">Bought</span><span>${p.purchaseDate?fmtDate(p.purchaseDate+'T12:00'):'—'}</span></div></div>`:''}
+  ${ws.length ? `<h3>Wear log</h3><div class="card">${ws.slice(0,12).map(wearRow).join('')}</div>` : ''}
+  ${p.ocrText?`<details class="mt"><summary>Text read from screenshots</summary><pre class="tiny muted" style="white-space:pre-wrap">${esc(p.ocrText)}</pre></details>`:''}
+  <div class="mt2"></div>`;
+};
+function wearRow(w){
+  const ps = w.perfumeIds.map(byId).filter(Boolean);
+  const r = w.rating;
+  return `<div class="li"><div class="ph">${photoHTML(ps[0])}</div><div class="grow"><div class="t">${esc(ps.map(p=>p.name).join(' + ')||'Deleted perfume')}</div>
+    <div class="s">${fmtDate(w.date)} · ${OCC_LABEL[w.occasion]||''} · ${Math.round(w.weather?.tempF??0)}°F${w.weather?.isDay===false?' night':''}</div>
+    <div class="s">${r?`<span class="gold">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span>${r.compliments?` · ${r.compliments} compliment${r.compliments>1?'s':''}`:''}${r.hours?` · ~${Math.round(r.hours)}h`:''}${r.loud!=null?` · ${LOUD_LABEL[r.loud].toLowerCase()}`:''}`:(w.skipped?'Not rated':'Rating pending')}</div></div>
+    <button class="iconbtn" data-act="delWear" data-id="${w.id}" aria-label="Delete wear" style="color:var(--dim)">${I.x}</button></div>`;
+}
+ACT.detail = el => push('detail', { id: el.dataset.id });
+ACT.ovTag = async el => {
+  const p = byId(state.stack[state.stack.length-1].params.id); const pr = profile(p); const cat = el.dataset.cat, v = el.dataset.v;
+  p.ov = p.ov || {};
+  if (cat==='strength') p.ov.strength = v;
+  else { const cur = new Set(pr.tags[cat]); cur.has(v) ? cur.delete(v) : cur.add(v); p.ov[cat] = [...cur]; }
+  const y = window.scrollY; await savePerfume(p); render(); window.scrollTo(0,y);
+};
+ACT.ovReset = async el => { const p = byId(el.dataset.id); p.ov = {}; const y=window.scrollY; await savePerfume(p); render(); window.scrollTo(0,y); };
+ACT.edit = el => { const p = byId(el.dataset.id); state.add = { owned:p.owned, editId:p.id, shots:[], step:'review', photoSrc: p.photo||'', draft:{ name:p.name, brand:p.brand, conc:p.conc||'', top:[...(p.top||[])], heart:[...(p.heart||[])], base:[...(p.base||[])], photo:p.photo||'', price:p.price??'', date:p.purchaseDate||'', wishPrice:p.wishPrice??'', wishWhere:p.wishWhere||'' } }; push('add'); };
+ACT.delPerfume = async el => { if (!confirm('Delete this perfume? Its wear history stays in the log.')) return; const id = el.dataset.id; S.perfumes = S.perfumes.filter(p=>p.id!==id); await DB.del('perfumes', id); state.add=null; state.stack=[]; render(); toast('Deleted'); };
+ACT.delWear = async el => { if (!confirm('Remove this wear from the log?')) return; const id=el.dataset.id; S.wears = S.wears.filter(w=>w.id!==id); await DB.del('wears', id); render(); };
+ACT.woreToday = async el => { const ctx = fullCtx(); const sp = sprays(scorePerfume(byId(el.dataset.id), ctx).strength, byId(el.dataset.id).conc, ctx); el.dataset.ids = el.dataset.id; el.dataset.sprays = sp.n; await ACT.wore(el); };
+ACT.bought = el => {
+  const p = byId(el.dataset.id);
+  sheet(`<h2>Nice! 🎉</h2><p class="center muted small" style="margin-top:-6px">Move ${esc(p.name)} into your collection.</p>
+  <div class="two"><div class="field"><label>Price paid ($)</label><input class="inp" id="bPrice" inputmode="decimal" value="${p.wishPrice??''}"></div><div class="field"><label>Date</label><input class="inp" id="bDate" type="date" value="${dayKey(new Date())}"></div></div>
+  <button class="btn-gold mt" data-act="boughtSave" data-id="${p.id}">Add to collection</button>`);
+};
+ACT.boughtSave = async el => { const p = byId(el.dataset.id); p.owned = true; p.price = parseFloat($('#bPrice').value)||null; p.purchaseDate = $('#bDate').value||dayKey(new Date()); await savePerfume(p); closeSheet(); state.tab='collection'; state.stack=[]; push('detail',{id:p.id}); toast('Added to your collection ✓'); };
+
+/* ---------------- WISHLIST ---------------- */
+function noteSet(p){ return new Set(['top','heart','base'].flatMap(l=>(p[l]||[]).map(n=>norm(n)))); }
+function cosine(a,b){ const ks = new Set([...Object.keys(a),...Object.keys(b)]); let d=0,na=0,nb=0; ks.forEach(k=>{ const x=a[k]||0,y=b[k]||0; d+=x*y; na+=x*x; nb+=y*y; }); return na&&nb ? d/Math.sqrt(na*nb) : 0; }
+function similarity(a,b){ const A=noteSet(a), B=noteSet(b); const inter=[...A].filter(x=>B.has(x)); const jac = A.size+B.size ? inter.length/(A.size+B.size-inter.length) : 0; return { s: .55*jac + .45*cosine(profile(a).famC, profile(b).famC), shared: inter.map(k=>lookupNote(k)?.name||k) }; }
+const GROUP_ADJ = {Fresh:'fresh',Aromatic:'clean aromatic',Floral:'floral',Powdery:'powdery',Fruity:'fruity',Spicy:'spicy',Sweet:'warm and sweet',Woody:'woody',Dark:'dark and smoky',Musky:'musky skin-scent'};
+function wishInsights(p){
+  const mine = owned(); const pr = profile(p); const out = [];
+  if (!pr.known) return `<div class="card mt"><p class="muted small" style="margin:0">Add notes to compare this with your collection.</p></div>`;
+  const adj = GROUP_ADJ[pr.domGroup] || '';
+  const times = pr.tags.time; const tWord = times.length===2 ? '' : times[0]==='day' ? ' days' : ' nights';
+  const gaps = [];
+  for (const s of pr.tags.seasons) {
+    const same = mine.filter(m=>{ const q=profile(m); return q.tags.seasons.includes(s) && times.some(t=>q.tags.time.includes(t)); });
+    const sameFam = same.filter(m=>profile(m).domGroup===pr.domGroup);
+    if (!same.length) gaps.push(`you have nothing for ${s}${tWord}`);
+    else if (!sameFam.length && adj) gaps.push(`you have nothing ${adj} for ${s}${tWord}`);
+  }
+  if (gaps.length) out.push(`<div class="insight">${I.spark}<div><b class="gold">Fills a gap:</b> ${esc(gaps[0])}${gaps.length>1?` (and ${esc(gaps.length-1+' more')})`:''}.</div></div>`);
+  const occGap = pr.tags.occ.filter(o=>!mine.some(m=>profile(m).tags.occ.includes(o)));
+  if (occGap.length) out.push(`<div class="insight">${I.cal}<div>First pick in your collection for <b>${esc(list(occGap.map(o=>OCC_LABEL[o].toLowerCase())))}</b>.</div></div>`);
+  const sims = mine.map(m=>({m, ...similarity(p,m)})).sort((a,b)=>b.s-a.s);
+  if (sims[0] && sims[0].s>=.42) out.push(`<div class="insight">${I.scale}<div><b class="gold">Close to ${esc(sims[0].m.name)}</b> you already own — ${Math.round(sims[0].s*100)}% similar${sims[0].shared.length?`, shares ${esc(list(sims[0].shared.slice(0,3).map(s=>s.toLowerCase())))}`:''}.</div></div>`);
+  if (!out.length) out.push(`<div class="insight">${I.info}<div>${mine.length?'Adds variety without overlapping anything you own.':'Your collection is empty — anything is a gap!'}</div></div>`);
+  return `<div class="card mt">${out.join('')}</div>`;
+}
+VIEWS.wishlist = () => {
+  const ws = wished().sort((a,b)=>b.created-a.created);
+  const total = ws.reduce((a,p)=>a+(p.wishPrice||0),0);
+  return `<div class="topbar"><span style="width:44px"></span><h1>Wishlist</h1><button class="iconbtn" data-act="add" data-owned="0" aria-label="Add">${I.plus}</button></div>
+  ${ws.length ? `<p class="center muted small" style="margin-top:-6px">${ws.length} perfume${ws.length>1?'s':''}${total?` · ${money(total)} total`:''}</p>` + ws.map(p=>`
+    <div class="card"><button class="row" style="width:100%;text-align:left;align-items:flex-start" data-act="detail" data-id="${p.id}">
+      <div class="thumb" style="width:76px"><div class="ph" style="width:76px;height:96px">${photoHTML(p)}</div></div>
+      <div class="grow"><div class="pname" style="font-size:20px">${esc(p.name)}</div><div class="pbrand" style="margin-bottom:2px">${esc(p.brand)}</div>
+      <div class="small muted">${p.wishPrice?money(p.wishPrice):''}${p.wishPrice&&p.wishWhere?' · ':''}${esc(/^https?:/.test(p.wishWhere||'')?'online':p.wishWhere||'')}</div></div></button>
+      ${wishInsights(p).replace('class="card mt"','style="margin-top:8px"')}
+      <button class="btn-line sm full mt" data-act="bought" data-id="${p.id}">I bought it</button></div>`).join('')
+  : `<div class="empty">${I.heart}<p>Perfumes you want go here. I’ll tell you if one fills a gap or is close to something you own.</p><button class="btn-gold mt" data-act="add" data-owned="0">${I.plus} Add from screenshots</button></div>`}`;
+};
+
+/* ---------------- COLLECTION ---------------- */
+VIEWS.collection = () => {
+  const f = state.filters; const all = owned();
+  let ps = all.filter(p=>{ const pr = profile(p);
+    if (f.season && !pr.tags.seasons.includes(f.season)) return false;
+    if (f.time && !pr.tags.time.includes(f.time)) return false;
+    if (f.strength && pr.tags.strength!==f.strength) return false;
+    if (f.group && !((pr.groups[f.group]||0)>=.25 || pr.domGroup===f.group)) return false;
+    return true; });
+  const cnt = id => S.wears.filter(w=>w.perfumeIds.includes(id)).length;
+  ps.sort(f.sort==='name' ? (a,b)=>a.name.localeCompare(b.name) : f.sort==='worn' ? (a,b)=>cnt(b.id)-cnt(a.id) : (a,b)=>b.created-a.created);
+  const chipRow = (key, opts) => `<div class="hscroll">${opts.map(([v,l])=>`<button class="chip ${f[key]===v?'on':''}" data-act="filt" data-k="${key}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  return `<div class="topbar"><button class="iconbtn" data-act="balance" aria-label="Balance">${I.scale}</button><h1>My Collection</h1><button class="iconbtn" data-act="add" data-owned="1" aria-label="Add">${I.plus}</button></div>
+  ${all.length ? `
+  <button class="btn-line full" data-act="balance">${I.scale} Collection balance</button>
+  <div class="filters">
+    <div class="lbl">Season</div>${chipRow('season',[['','All'],...SEASONS.map(s=>[s,s[0].toUpperCase()+s.slice(1)])])}
+    <div class="lbl">Day / night · Strength</div>${chipRow('time',[['','Any time'],['day','Day'],['night','Night']])}${chipRow('strength',[['','Any strength'],...STRENGTHS.map(s=>[s,s[0].toUpperCase()+s.slice(1)])])}
+    <div class="lbl">Family</div>${chipRow('group',[['','All'],...Object.keys(GROUPS).map(g=>[g,g])])}
+  </div>
+  <div class="row between" style="margin:10px 0"><span class="muted small">${ps.length} of ${all.length}</span>
+    <select class="inp" style="width:auto;min-height:40px;font-size:14px;padding:6px 10px" id="sortSel"><option value="recent">Recently added</option><option value="worn">Most worn</option><option value="name">A–Z</option></select></div>
+  <div class="grid">${ps.map(p=>{ const pr=profile(p); return `<button class="bottle" data-act="detail" data-id="${p.id}"><div class="ph">${photoHTML(p)}</div><div class="b"><div class="n">${esc(p.name)}</div><div class="m">${esc(p.brand)}${p.conc?' · '+p.conc:''}</div><div class="chips" style="gap:4px;margin-top:6px"><span class="tag" style="font-size:11px">${pr.tags.strength}</span>${pr.domGroup?`<span class="tag" style="font-size:11px">${pr.domGroup}</span>`:''}</div></div></button>`; }).join('')}</div>
+  ${!ps.length?'<div class="empty"><p>No bottles match these filters.</p></div>':''}`
+  : `<div class="empty">${I.bottle}<p>Your shelf is empty. Add your first bottle from a couple of screenshots.</p><button class="btn-gold mt" data-act="add" data-owned="1">${I.plus} Add perfume</button></div>`}`;
+};
+AFTER.collection = () => { const s = $('#sortSel'); if (s) { s.value = state.filters.sort; s.onchange = () => { state.filters.sort = s.value; render(); }; } };
+ACT.filt = el => { const k=el.dataset.k; state.filters[k] = state.filters[k]===el.dataset.v ? '' : el.dataset.v; const y=window.scrollY; render(); window.scrollTo(0,y); };
+ACT.balance = () => push('balance');
+VIEWS.balance = () => {
+  const ps = owned(); const N = ps.length || 1;
+  const prs = ps.map(profile);
+  const count = fn => prs.filter(fn).length;
+  const seasons = Object.fromEntries(SEASONS.map(s=>[s, count(p=>p.tags.seasons.includes(s))]));
+  const times = Object.fromEntries(TIMES.map(s=>[s, count(p=>p.tags.time.includes(s))]));
+  const strengths = Object.fromEntries(STRENGTHS.map(s=>[s, count(p=>p.tags.strength===s)]));
+  const groups = Object.fromEntries(Object.keys(GROUPS).map(g=>[g, count(p=>p.domGroup===g || (p.groups[g]||0)>=.3)]));
+  const occs = Object.fromEntries(OCCS.map(o=>[o, count(p=>p.tags.occ.includes(o))]));
+  const ins = [];
+  const sorted = SEASONS.slice().sort((a,b)=>seasons[b]-seasons[a]); const hi = sorted[0], lo = sorted[3];
+  if (ps.length) {
+    if (seasons[lo]===0) ins.push(`Nothing for ${lo} yet${seasons[hi]?` — but ${seasons[hi]} for ${hi}`:''}.`);
+    else if (seasons[hi] >= seasons[lo]*2) ins.push(`Lots of ${hi} scents (${seasons[hi]}), only ${seasons[lo]} for ${lo}.`);
+    else ins.push('Your seasons are nicely balanced.');
+    if (!times.day) ins.push('No daytime scents — add something fresh or clean.'); else if (!times.night) ins.push('No evening scents — add something warm or dark.');
+    else if (times.night >= times.day*2) ins.push(`Mostly evening scents (${times.night}) vs ${times.day} for daytime.`);
+    else if (times.day >= times.night*2) ins.push(`Mostly daytime scents (${times.day}) vs ${times.night} for night.`);
+    if (!strengths.quiet) ins.push('Nothing quiet — a skin scent would help for the office and close moments.');
+    if (!strengths.loud && ps.length>=3) ins.push('Nothing loud — add a statement scent for nights out.');
+    const freshSummer = prs.filter(p=>p.tags.seasons.includes('summer') && p.tags.time.includes('day') && (p.groups.Fresh||0)+(p.groups.Aromatic||0)>=.3).length;
+    if (!freshSummer) ins.push('You have nothing fresh for summer days.');
+    const miss = OCCS.filter(o=>!occs[o]); if (miss.length) ins.push(`Nothing tagged for ${list(miss.slice(0,3).map(o=>OCC_NOUN[o]))}.`);
+    const mg = Object.keys(groups).filter(g=>!groups[g]); if (mg.length && mg.length<Object.keys(GROUPS).length) ins.push(`Missing families: ${mg.slice(0,4).join(', ')}.`);
+  }
+  const bars = (obj, lab) => Object.entries(obj).map(([k,v])=>`<div class="brow"><span>${lab?lab(k):k[0].toUpperCase()+k.slice(1)}</span><div class="bar"><i style="width:${v/N*100}%"></i></div><b>${v}</b></div>`).join('');
+  return `<div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${I.back}</button><h1>Collection balance</h1><span style="width:44px"></span></div>
+  ${ps.length?`<div class="card">${ins.map(t=>`<div class="insight">${I.spark}<div>${esc(t)}</div></div>`).join('')}</div>
+  <h3>Seasons</h3><div class="card">${bars(seasons)}</div>
+  <h3>Day / night</h3><div class="card">${bars(times)}</div>
+  <h3>Strength</h3><div class="card">${bars(strengths)}</div>
+  <h3>Families</h3><div class="card">${bars(groups)}</div>
+  <h3>Occasions</h3><div class="card">${bars(occs, k=>OCC_LABEL[k])}</div>`:'<div class="empty"><p>Add a few bottles to see your balance.</p></div>'}`;
+};
+
+/* ---------------- SPENDING ---------------- */
+VIEWS.spend = () => {
+  const now = new Date(); const ym = d => d.slice(0,7);
+  const buys = owned().filter(p=>p.price).map(p=>({p, d: p.purchaseDate || dayKey(p.created)})).sort((a,b)=>b.d.localeCompare(a.d));
+  const thisM = `${now.getFullYear()}-${pad(now.getMonth()+1)}`, thisY = String(now.getFullYear());
+  const month = buys.filter(b=>ym(b.d)===thisM).reduce((a,b)=>a+b.p.price,0);
+  const year = buys.filter(b=>b.d.startsWith(thisY)).reduce((a,b)=>a+b.p.price,0);
+  const total = buys.reduce((a,b)=>a+b.p.price,0); const per = buys.length ? total/buys.length : 0;
+  const months = []; for (let i=11;i>=0;i--) { const d = new Date(now.getFullYear(), now.getMonth()-i, 1); const k = `${d.getFullYear()}-${pad(d.getMonth()+1)}`; months.push({k, label:d.toLocaleDateString('en-US',{month:'short'}), v: buys.filter(b=>ym(b.d)===k).reduce((a,b)=>a+b.p.price,0)}); }
+  const limit = S.kv.limit || 0; const pct = limit ? Math.min(100, month/limit*100) : 0;
+  return `<div class="topbar"><span style="width:44px"></span><h1>Spending</h1><span style="width:44px"></span></div>
+  <div class="stats"><div class="stat"><b>${money(month)}</b><span>this month</span></div><div class="stat"><b>${money(year)}</b><span>this year</span></div><div class="stat"><b>${money(per)}</b><span>per bottle</span></div></div>
+  <div class="card mt">
+    <div class="row between"><span class="label" style="margin:0">Monthly limit</span><span class="row" style="gap:6px"><span class="muted">$</span><input class="inp" id="limitIn" inputmode="decimal" placeholder="none" value="${limit||''}" style="width:96px;min-height:40px;font-size:15px;padding:6px 10px"></span></div>
+    ${limit?`<div class="limitbar mt"><i style="width:${pct}%"></i></div><p class="small" style="margin:8px 0 0">${money(month)} of ${money(limit)} this month · ${month>limit?`<span style="color:var(--warn)">over by ${money(month-limit)}</span>`:`<span class="gold">${money(limit-month)} left</span>`}</p>`:'<p class="tiny muted" style="margin:8px 0 0">Optional — set one to see a progress bar.</p>'}
+  </div>
+  <h3>Monthly totals</h3>
+  <div class="card chart" id="chart">${monthChart(months)}</div>
+  <h3>Bottles <span class="muted small" style="font-family:var(--sans);font-weight:400">· ${money(total)} total</span></h3>
+  <div class="card">${buys.length ? buys.map(b=>`<button class="li" style="width:100%;text-align:left" data-act="detail" data-id="${b.p.id}"><div class="ph">${photoHTML(b.p)}</div><div class="grow"><div class="t">${esc(b.p.name)}</div><div class="s">${fmtDate(b.d+'T12:00')}</div></div><b class="gold">${money(b.p.price)}</b></button>`).join('') : '<p class="muted small" style="margin:0">Add a price when you add a perfume (or edit one) to track spending.</p>'}</div>`;
+};
+function monthChart(months){
+  const W=340, H=170, padL=34, padB=22, padT=12; const max = Math.max(...months.map(m=>m.v), 1);
+  const nice = (()=>{ const p = Math.pow(10, Math.floor(Math.log10(max))); return Math.ceil(max/p)*p; })();
+  const bw = (W-padL)/months.length; const ys = v => padT + (H-padT-padB)*(1-v/nice);
+  const grid = [0,.5,1].map(f=>`<line x1="${padL}" x2="${W}" y1="${ys(nice*f)}" y2="${ys(nice*f)}" stroke="rgba(214,178,98,.14)"/><text x="${padL-6}" y="${ys(nice*f)+4}" fill="#8b8373" font-size="10" text-anchor="end">$${Math.round(nice*f)}</text>`).join('');
+  const bars = months.map((m,i)=>{ const x = padL + i*bw + bw*.18, w = bw*.64, y = ys(m.v), h = Math.max(0, H-padB-y);
+    const r = Math.min(4, w/2, h);
+    const path = h>0 ? `M${x},${H-padB} V${y+r} Q${x},${y} ${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${H-padB} Z` : '';
+    return `<g data-act="bar" data-i="${i}" data-v="${m.v}" data-l="${m.label}" data-x="${(x+w/2)/W*100}" data-y="${y/H*100}"><rect x="${padL+i*bw}" y="${padT}" width="${bw}" height="${H-padT}" fill="transparent"/>${path?`<path d="${path}" fill="url(#bg)"/>`:''}<text x="${x+w/2}" y="${H-6}" fill="#8b8373" font-size="10" text-anchor="middle">${m.label[0]}</text></g>`; }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly spending, last 12 months"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4dc98"/><stop offset="1" stop-color="#a47c36"/></linearGradient></defs>${grid}${bars}</svg><div class="tt hidden" id="tt"></div>`;
+}
+ACT.bar = el => { const tt = $('#tt'); tt.classList.remove('hidden'); tt.textContent = `${el.dataset.l}: ${money(+el.dataset.v)}`; tt.style.left = el.dataset.x+'%'; tt.style.top = Math.max(12, +el.dataset.y)+'%'; };
+AFTER.spend = () => { const i = $('#limitIn'); i.onchange = async () => { await setKV('limit', parseFloat(i.value)||0); render(); }; };
+
+/* ---------------- ME / MORE ---------------- */
+VIEWS.more = () => {
+  const ws = [...S.wears].sort((a,b)=>b.date.localeCompare(a.date));
+  return `<div class="topbar"><span style="width:44px"></span><h1>Me</h1><span style="width:44px"></span></div>
+  <div class="stats"><div class="stat"><b>${owned().length}</b><span>bottles</span></div><div class="stat"><b>${S.wears.length}</b><span>wears logged</span></div><div class="stat"><b>${wished().length}</b><span>wishlist</span></div></div>
+  <h3>Backup</h3>
+  <div class="card"><p class="small muted" style="margin:0 0 12px">Everything (photos too) lives on this phone. Save a backup file to iCloud Drive or Files so you never lose your collection.</p>
+    <div class="two"><button class="btn-line" data-act="export">${I.share} Export</button><button class="btn-line" data-act="import">${I.plus} Import</button></div>
+    <p class="tiny muted" style="margin:10px 0 0" id="persist"></p></div>
+  <h3>Wear log</h3>
+  <div class="card">${ws.length ? ws.slice(0,40).map(wearRow).join('') : '<p class="muted small" style="margin:0">Tap “I wore this” on a pick to start logging.</p>'}</div>
+  <h3>Tips</h3>
+  <div class="card small" style="color:#e4dccb">
+    <p style="margin:0 0 8px"><b class="gold">Install:</b> in Safari tap Share → <i>Add to Home Screen</i>. Use the app from the Home Screen icon — it keeps its own storage there.</p>
+    <p style="margin:0 0 8px"><b class="gold">Offline:</b> everything works offline except live weather (set it by hand) and the very first screenshot scan.</p>
+    <p style="margin:0"><b class="gold">Learning:</b> rate yesterday’s scent when asked — ratings push picks up or down for that occasion and weather.</p>
+  </div>
+  <button class="btn-line full mt2 btn-danger" data-act="wipe">Erase all data</button>
+  <p class="center tiny muted mt">My Signature Scent · ${NOTE_COUNT} notes in the dictionary</p>`;
+};
+AFTER.more = async () => { const el = $('#persist'); if (!el || !navigator.storage) return; try { const p = await navigator.storage.persisted(); const est = await navigator.storage.estimate(); el.textContent = `${p?'Storage protected from cleanup':'Storage not yet protected'} · ${(est.usage/1048576).toFixed(1)} MB used`; } catch {} };
+ACT.export = async () => {
+  const data = { app:'my-signature-scent', version:1, exported:new Date().toISOString(), perfumes:S.perfumes, wears:S.wears, kv:S.kv };
+  const name = `signature-scent-backup-${dayKey(new Date())}.json`;
+  const file = new File([JSON.stringify(data)], name, { type:'application/json' });
+  try { if (navigator.canShare && navigator.canShare({ files:[file] })) { await navigator.share({ files:[file], title:'My Signature Scent backup' }); await setKV('lastExport', Date.now()); return; } } catch(e) { if (e.name==='AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  await setKV('lastExport', Date.now()); toast('Backup saved');
+};
+ACT.import = () => { const f = $('#importPick'); f.value=''; f.click(); };
+$('#importPick').onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const data = JSON.parse(await file.text()); if (data.app!=='my-signature-scent') throw new Error('not a backup');
+    if (!confirm(`Import ${data.perfumes.length} perfumes and ${data.wears.length} wears? Matching items are replaced; nothing else is deleted.`)) return;
+    for (const p of data.perfumes) await savePerfume(p);
+    for (const w of data.wears) await saveWear(w);
+    for (const [k,v] of Object.entries(data.kv||{})) if (!['weather'].includes(k)) await setKV(k,v);
+    profCache.clear(); toast(`Imported ${data.perfumes.length} perfumes ✓`); render();
+  } catch(err) { toast('That file isn’t a My Signature Scent backup.'); }
+};
+ACT.wipe = async () => { if (!confirm('Erase ALL perfumes, wears and settings from this phone?')) return; if (!confirm('Really erase everything? Export a backup first if unsure.')) return; await DB.clear('perfumes'); await DB.clear('wears'); await DB.clear('kv'); S.perfumes=[]; S.wears=[]; S.kv={}; render(); toast('Erased'); };
+
+/* ---------------- TABS + EVENTS ---------------- */
+ACT.tab = el => { state.tab = el.dataset.tab; state.stack = []; render(); window.scrollTo(0,0); };
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const fn = ACT[el.dataset.act]; if (!fn) return;
+  if (el.dataset.act!=='scrim') e.preventDefault();
+  fn(el, e);
+});
+
+/* ---------------- BOOT ---------------- */
+(async function boot(){
+  try { await DB.open(); await loadAll(); } catch(e) { $('#app').innerHTML = '<div class="empty"><p>Storage is unavailable (Private Browsing?). Data can’t be saved.</p></div>'; console.error(e); }
+  if (S.kv.ctx) Object.assign(state.ctx, S.kv.ctx);
+  render();
+  autoWeather(false);
+  setTimeout(askRating, 600);
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+  if ('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible') { autoWeather(false); if (!$('#sheet').innerHTML) askRating(); } });
+})();
+</script>
+</body>
+</html>
