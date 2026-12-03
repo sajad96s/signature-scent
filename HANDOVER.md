@@ -6,7 +6,7 @@ _Last updated: 2026-12-03, by Claude Code (documentation setup session)._
 
 - **First full build on `main`** (`7e16b85`, 2026-12-01). No later changes.
 - **Tests:** none exist. Smoke check passed (loads, 5 tabs, no JS errors).
-- **Open pull requests:** none. Branch `claude/intelligent-goldberg-uk697v` is identical to `main`.
+- **Open pull requests:** https://github.com/sajad96s/signature-scent/pull/1 (this documentation set, waiting for the owner's approval; do not merge without it). Branch `claude/intelligent-goldberg-uk697v` is identical to `main`.
 
 ## What was done in the last session
 
@@ -14,7 +14,7 @@ Documentation only: the full handover set and `AGENTS.md` / `CLAUDE.md`. No code
 
 ## Working branch
 
-`claude/dreamy-ride-9rpsan`, pushed. Not merged into `main` — waiting for the owner's approval.
+`claude/dreamy-ride-9rpsan`, pushed. Pull request https://github.com/sajad96s/signature-scent/pull/1 targets `main`; not merged — waiting for the owner's approval.
 
 ## Unfinished work
 
@@ -22,7 +22,7 @@ None known. The owner's plans for the app are **unverified**.
 
 ## Exact stopping point
 
-Documentation committed and pushed.
+Documentation committed, pushed and opened as pull request https://github.com/sajad96s/signature-scent/pull/1. Nothing half-done in code.
 
 ## Next step
 
